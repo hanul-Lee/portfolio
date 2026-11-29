@@ -685,8 +685,10 @@
 .more-project-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top left;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: top left;
+     object-position: top left;
 }
 
 .more-project-copy {
@@ -705,6 +707,14 @@
   color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
+}
+
+.more-project-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.85;
 }
 
 .other-item {
@@ -1034,6 +1044,4 @@
   .contact-actions a {
     width: 100%;
   }
-}
-
-/*# sourceMappingURL=portfolio.css.map */
+}/*# sourceMappingURL=portfolio.css.map */

@@ -893,5 +893,219 @@
         "height": 600
       }
     ]
+  },
+  "assets/cases/settle/settle-01.png": {
+    "src": "assets/cases/settle/settle-01-780w.webp",
+    "width": 780,
+    "height": 1788,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-01-480w.webp",
+        "width": 480,
+        "height": 1100
+      },
+      {
+        "src": "assets/cases/settle/settle-01-780w.webp",
+        "width": 780,
+        "height": 1788
+      }
+    ]
+  },
+  "assets/cases/settle/settle-02.png": {
+    "src": "assets/cases/settle/settle-02-780w.webp",
+    "width": 780,
+    "height": 1688,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-02-480w.webp",
+        "width": 480,
+        "height": 1039
+      },
+      {
+        "src": "assets/cases/settle/settle-02-780w.webp",
+        "width": 780,
+        "height": 1688
+      }
+    ]
+  },
+  "assets/cases/settle/settle-03.png": {
+    "src": "assets/cases/settle/settle-03-780w.webp",
+    "width": 780,
+    "height": 1936,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-03-480w.webp",
+        "width": 480,
+        "height": 1191
+      },
+      {
+        "src": "assets/cases/settle/settle-03-780w.webp",
+        "width": 780,
+        "height": 1936
+      }
+    ]
+  },
+  "assets/cases/settle/settle-04.png": {
+    "src": "assets/cases/settle/settle-04-780w.webp",
+    "width": 780,
+    "height": 1902,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-04-480w.webp",
+        "width": 480,
+        "height": 1170
+      },
+      {
+        "src": "assets/cases/settle/settle-04-780w.webp",
+        "width": 780,
+        "height": 1902
+      }
+    ]
+  },
+  "assets/cases/settle/settle-05.png": {
+    "src": "assets/cases/settle/settle-05-780w.webp",
+    "width": 780,
+    "height": 1768,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-05-480w.webp",
+        "width": 480,
+        "height": 1088
+      },
+      {
+        "src": "assets/cases/settle/settle-05-780w.webp",
+        "width": 780,
+        "height": 1768
+      }
+    ]
+  },
+  "assets/cases/settle/settle-06.png": {
+    "src": "assets/cases/settle/settle-06-780w.webp",
+    "width": 780,
+    "height": 1878,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-06-480w.webp",
+        "width": 480,
+        "height": 1156
+      },
+      {
+        "src": "assets/cases/settle/settle-06-780w.webp",
+        "width": 780,
+        "height": 1878
+      }
+    ]
+  },
+  "assets/cases/settle/settle-07.png": {
+    "src": "assets/cases/settle/settle-07-780w.webp",
+    "width": 780,
+    "height": 1708,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-07-480w.webp",
+        "width": 480,
+        "height": 1051
+      },
+      {
+        "src": "assets/cases/settle/settle-07-780w.webp",
+        "width": 780,
+        "height": 1708
+      }
+    ]
+  },
+  "assets/cases/settle/settle-08.png": {
+    "src": "assets/cases/settle/settle-08-780w.webp",
+    "width": 780,
+    "height": 1828,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-08-480w.webp",
+        "width": 480,
+        "height": 1125
+      },
+      {
+        "src": "assets/cases/settle/settle-08-780w.webp",
+        "width": 780,
+        "height": 1828
+      }
+    ]
+  },
+  "assets/cases/settle/settle-09.png": {
+    "src": "assets/cases/settle/settle-09-780w.webp",
+    "width": 780,
+    "height": 1823,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-09-480w.webp",
+        "width": 480,
+        "height": 1122
+      },
+      {
+        "src": "assets/cases/settle/settle-09-780w.webp",
+        "width": 780,
+        "height": 1823
+      }
+    ]
+  },
+  "assets/cases/settle/settle-10.png": {
+    "src": "assets/cases/settle/settle-10-780w.webp",
+    "width": 780,
+    "height": 2190,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-10-480w.webp",
+        "width": 480,
+        "height": 1348
+      },
+      {
+        "src": "assets/cases/settle/settle-10-780w.webp",
+        "width": 780,
+        "height": 2190
+      }
+    ]
+  },
+  "assets/cases/settle/settle-11.png": {
+    "src": "assets/cases/settle/settle-11-780w.webp",
+    "width": 780,
+    "height": 2162,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-11-480w.webp",
+        "width": 480,
+        "height": 1330
+      },
+      {
+        "src": "assets/cases/settle/settle-11-780w.webp",
+        "width": 780,
+        "height": 2162
+      }
+    ]
+  },
+  "assets/cases/settle/settle-flow-board.png": {
+    "src": "assets/cases/settle/settle-flow-board-2560w.webp",
+    "width": 2560,
+    "height": 5233,
+    "variants": [
+      {
+        "src": "assets/cases/settle/settle-flow-board-480w.webp",
+        "width": 480,
+        "height": 981
+      },
+      {
+        "src": "assets/cases/settle/settle-flow-board-960w.webp",
+        "width": 960,
+        "height": 1962
+      },
+      {
+        "src": "assets/cases/settle/settle-flow-board-1920w.webp",
+        "width": 1920,
+        "height": 3925
+      },
+      {
+        "src": "assets/cases/settle/settle-flow-board-2560w.webp",
+        "width": 2560,
+        "height": 5233
+      }
+    ]
   }
 }

@@ -18,7 +18,7 @@ const min=file==='index.html'?(width<=800?80:128):(width<=800?12:20),max=min;
 for(const gap of info.gaps){assert.ok(gap.actual>=min-.1&&gap.actual<=max+.1,JSON.stringify({file,width,...gap}));assert.equal(gap.previousMargin,'0px');assert.equal(gap.nextMargin,'0px');}
 if(file === 'index.html') {
   const releases = await evalJS(`(()=>[...document.querySelectorAll('.work-case')].map(e=>({title:e.querySelector('h3').getBoundingClientRect().top,decisions:e.querySelector('.work-decisions').getBoundingClientRect().top,link:e.querySelector('.case-text-link').getBoundingClientRect().top,visual:e.querySelector('.work-visual').getBoundingClientRect().height})))()`);
-  assert.equal(releases.length,3,'three version history releases '+width);
+  assert.equal(releases.length,4,'four featured project cards '+width);
   for(const card of releases){assert.ok(card.visual>0,'release visual '+width);assert.ok(card.decisions>card.title,'project decisions after title '+width);assert.ok(card.link>card.decisions,'project link after decisions '+width);}
 }
 if(file !== 'index.html') {
@@ -30,7 +30,7 @@ if(file !== 'index.html') {
     const matchingFrame = cards.find(other => other.portrait === card.portrait);
     assert.ok(Math.abs(card.frame.height-matchingFrame.frame.height)<1,file+' equal image frame heights '+width);
     if (Math.abs(card.card.top-cards[0].card.top)<1) assert.ok(Math.abs(card.card.height-cards[0].card.height)<1,file+' equal visual card heights '+width);
-    const fixedHeight = file === 'project-dashboard.html' ? (width <= 600 ? 220 : 280) : ['project-intranet.html','project-measure.html','project-tbm.html'].includes(file) ? (width <= 600 ? 380 : 440) : null;
+    const fixedHeight = file === 'project-dashboard.html' ? (width <= 600 ? 220 : 280) : file === 'project-settle.html' ? (width <= 600 ? 300 : 460) : ['project-intranet.html','project-measure.html','project-tbm.html'].includes(file) ? (width <= 600 ? 380 : 440) : null;
     if (fixedHeight) assert.ok(Math.abs(card.frame.height-fixedHeight)<1,file+' fixed visual frame '+width);
     else {
       const ratio = 16/9;
@@ -82,9 +82,9 @@ if(width <= 1024) {
 }
 if(file==='index.html' && [390,1280].includes(width)) {
   const hero=await evalJS(`({image:document.querySelector('.release-screen img').getAttribute('src'),scope:document.querySelector('.release-latest .release-role').textContent,status:document.querySelector('.release-latest .release-version').textContent,planets:document.querySelectorAll('img[src*="assets/planets/"]').length})`);
-  assert.ok(hero.image.includes('assets/cases/pet-screens'));
-  assert.ok(hero.scope.includes('공동 기획') && hero.scope.includes('입력 흐름'));
-  assert.ok(hero.status.includes('iOS 출시') && hero.status.includes('2026.08.17'));
+  assert.ok(hero.image.includes('assets/cases/public-concepts/tbm-'));
+  assert.ok(hero.scope.includes('모바일 UI 디자인') && hero.scope.includes('퍼블리싱'));
+  assert.ok(hero.status.includes('모바일·PC 설계') && hero.status.includes('가상 데이터'));
   assert.equal(hero.planets,0);
   const rows=await evalJS(`[...document.querySelectorAll('.featured-projects > .work-case')].map(e=>e.getBoundingClientRect()).map(r=>({top:r.top,bottom:r.bottom}))`);
   for(let r=1;r<rows.length;r++)assert.ok(Math.abs(rows[r].top-rows[r-1].bottom-24)<1,'release spacing '+width);

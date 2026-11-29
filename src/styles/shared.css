@@ -83,7 +83,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+       text-size-adjust: 100%;
   background: var(--ground);
 }
 
@@ -96,6 +97,11 @@ body {
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+::-moz-selection {
+  color: #fff;
+  background: var(--blue);
 }
 
 ::selection {
@@ -223,7 +229,9 @@ body[data-project] .nav {
   border-radius: var(--radius-control);
   background: transparent;
   cursor: pointer;
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   font: inherit;
 }
 .menu i {
@@ -343,6 +351,4 @@ footer .logo {
     opacity: 1;
     transform: none;
   }
-}
-
-/*# sourceMappingURL=shared.css.map */
+}/*# sourceMappingURL=shared.css.map */

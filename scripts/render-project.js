@@ -20,8 +20,18 @@ const renderMockup = (type, finalVisual, pending) => {
 };
 
 // Cases still in progress keep their layout with labelled empty phone frames until the screens are added.
+// Frames given as [image, label] render the finished screens in the same numbered row.
+const renderScreenGroups = (flow) => {
+  let count = 0;
+  const shot = ([src, label]) => `<li><span>${String(++count).padStart(2, "0")}</span><b>${label}</b><div class="screen-shot"><img src="${src}" alt="${label} 화면 · 가상 데이터" loading="lazy" decoding="async"></div></li>`;
+  return `<div class="mock-window screen-flow is-grouped">${flow.groups.map((group) => `<section class="screen-flow-group"><h4>${group.title}</h4><ol>${group.frames.map(shot).join("")}</ol></section>`).join("")}${flow.label ? `<p>${flow.label}</p>` : ""}</div>`;
+};
 const renderPendingVisual = (pending) =>
-  `<div class="mock-window visual-pending" role="img" aria-label="${pending.label}"><ol style="--frames: ${pending.frames.length}">${pending.frames.map((frame, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><b>${frame}</b></li>`).join("")}</ol><p>${pending.label}</p></div>`;
+  pending.groups
+    ? renderScreenGroups(pending)
+    : Array.isArray(pending.frames[0])
+    ? `<div class="mock-window screen-flow"><ol style="--frames: ${pending.frames.length}">${pending.frames.map(([src, label], i) => `<li><div class="screen-shot"><img src="${src}" alt="${label} 화면 · 가상 데이터" loading="lazy" decoding="async"></div><span>${String(i + 1).padStart(2, "0")}</span><b>${label}</b></li>`).join("")}</ol>${pending.label ? `<p>${pending.label}</p>` : ""}</div>`
+    : `<div class="mock-window visual-pending" role="img" aria-label="${pending.label}"><ol style="--frames: ${pending.frames.length}">${pending.frames.map((frame, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><b>${frame}</b></li>`).join("")}</ol><p>${pending.label}</p></div>`;
 
 const renderReframe = (item, number) =>
   item
@@ -165,7 +175,7 @@ const renderProposals = (item, number) =>
     ? `
   <article class="story-section proposals" id="proposals">
     <header><p>${number} ${item.label || "다음 개선 제안"}</p><h3>${item.title}</h3></header>
-    <p class="proposal-scope"><span class="proposal-badge">개선 제안</span>${item.scope || "실제 프로젝트에서 수행한 작업이 아니라, 사례를 돌아보며 정리한 다음 단계입니다."}</p>
+    <p class="proposal-scope"><span class="proposal-badge">개선 제안</span>${item.scope || "사례를 돌아보며 정리한 다음 단계입니다."}</p>
     <dl class="proposal-list">${item.items.map(([title, text]) => `<div><dt>${title}</dt><dd>${text}</dd></div>`).join("")}</dl>
   </article>`
     : "";
@@ -247,7 +257,7 @@ const renderStudy = (study) => {
   const renderSolution = () => `
   <article class="story-section solution" id="solution">
     <div class="solution-copy"><p>${nextSection()} ${study.solutionLabel || "설계 화면과 흐름"}</p><h3>${study.uiTitle}</h3><span>${study.uiText}</span>${study.solutionSteps ? `<ol class="solution-steps">${study.solutionSteps.map((x) => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol>` : ""}</div>
-    <div class="ui-stage">${renderMockup(study.ui, study.finalVisual, study.pendingVisual)}</div>
+    <div class="ui-stage">${renderMockup(study.ui, study.finalVisual, study.screenFlow || study.pendingVisual)}</div>
   </article>
 `;
   return `

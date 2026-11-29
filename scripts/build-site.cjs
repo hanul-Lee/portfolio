@@ -2,9 +2,18 @@ const fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const withChrome=require('./lib/chrome.cjs');
 const {addSecurityMeta}=require('./lib/security.cjs');
-const {root,src,dist,build,assets}=require('./lib/paths.cjs');
+const {root,variant,src,dist,build,assets}=require('./lib/paths.cjs');
 process.chdir(root);
 const content=require('../src/content/projects.json');
+const variantDir=variant?path.join(src,'variants',variant):'';
+const homeTemplate=variant?path.join(variantDir,'index.html'):path.join(src,'templates/index.html');
+if(variant){
+ if(!fs.existsSync(homeTemplate))throw Error('Missing variant home: '+path.relative(root,homeTemplate));
+ const order=JSON.parse(fs.readFileSync(path.join(variantDir,'order.json'),'utf8'));
+ if(order.projectOrder.some(slug=>!content.projects[slug]))throw Error('Unknown project in variant order');
+ content.projectOrder=order.projectOrder;
+ for(const [slug,no] of Object.entries(order.no||{}))if(content.projects[slug])content.projects[slug].no=no;
+}
 const pageMeta=require('../src/content/page-meta.json');
 const manifest=require('../src/content/image-manifest.json');
 const images=new Map(Object.entries(manifest).flatMap(([source,image])=>[[source,image],...image.variants.map(v=>[v.src,image])]));
@@ -23,7 +32,7 @@ function metadata(html,file){
  html=html.replace(/\s*<meta (?:property="og:(?:image(?::[\w]+)?|url)"|name="twitter:[^"]+")[^>]*>/g,'').replace(/\s*<link rel="canonical"[^>]*>/g,'');
  const url=new URL(file==='index.html'?'':file,site).href,image=new URL('assets/og-image.png',site).href;
  const title=html.match(/<title>(.*?)<\/title>/s)[1];
- return addSecurityMeta(html.replace('</head>',`    <link rel="canonical" href="${escape(url)}">\n    <meta property="og:url" content="${escape(url)}">\n    <meta property="og:image" content="${escape(image)}">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="이한울 UX/UI 포트폴리오 · 매일 쓰는 서비스의 흐름을 설계하고 출시 뒤에도 고칩니다">\n    <meta name="twitter:card" content="summary_large_image">\n    <meta name="twitter:title" content="${title.replace(/"/g,'&quot;')}">\n    <meta name="twitter:image" content="${escape(image)}">\n  </head>`).replace(/[ \t]+$/gm,''));
+ return addSecurityMeta(html.replace('</head>',`    <link rel="canonical" href="${escape(url)}">\n    <meta property="og:url" content="${escape(url)}">\n    <meta property="og:image" content="${escape(image)}">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="이한울 UX/UI 디자이너 포트폴리오">\n    <meta name="twitter:card" content="summary_large_image">\n    <meta name="twitter:title" content="${title.replace(/"/g,'&quot;')}">\n    <meta name="twitter:image" content="${escape(image)}">\n  </head>`).replace(/[ \t]+$/gm,''));
 }
 function projectTemplate(slug){
  const p=content.projects[slug],meta=pageMeta[slug];
@@ -34,7 +43,7 @@ function projectTemplate(slug){
  return fs.readFileSync(path.join(src,'templates/project.html'),'utf8').replace(/{{(\w+)}}/g,(_,key)=>key==='actions'?actions:escape(values[key]??''));
 }
 function copyAssets(){
- const corpus=[fs.readFileSync(path.join(src,'templates/index.html'),'utf8'),JSON.stringify(content),...['shared','portfolio','case'].map(n=>[...fs.readFileSync(path.join(dist,n+'.css'),'utf8').matchAll(/url\(([^)]+)\)/g)].map(m=>m[1]).join('\n'))].join('\n');
+ const corpus=[fs.readFileSync(homeTemplate,'utf8'),JSON.stringify(content),...['shared','portfolio','case'].map(n=>[...fs.readFileSync(path.join(dist,n+'.css'),'utf8').matchAll(/url\(([^)]+)\)/g)].map(m=>m[1]).join('\n'))].join('\n');
  const references=new Set([...corpus.matchAll(/assets\/[\w/.-]+\.[a-z0-9]+/g)].map(m=>m[0]));
  references.add('assets/og-image.png');references.add('assets/favicon.svg');
  for(const name of fs.readdirSync(path.join(assets,'fonts')).filter(f=>f.endsWith('.txt')))references.add('assets/fonts/'+name);
@@ -70,7 +79,7 @@ function copyIntranetDemo(){
  const files=Object.keys(content.projects).sort().map(slug=>'project-'+slug+'.html');
  await withChrome(async({send,evaluate})=>{
   for(const file of ['index.html',...files]){
-   const slug=file.slice(8,-5),template=file==='index.html'?fs.readFileSync(path.join(src,'templates/index.html'),'utf8'):projectTemplate(slug);
+   const slug=file.slice(8,-5),template=file==='index.html'?fs.readFileSync(homeTemplate,'utf8'):projectTemplate(slug);
    await send('Page.navigate',{url:'about:blank'});
    const {frameTree}=await send('Page.getFrameTree');
    const scripts=[...template.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]).join('\n');
@@ -88,5 +97,5 @@ function copyIntranetDemo(){
  fs.writeFileSync(path.join(dist,'404.html'),metadata(notFound,'404.html'));
  fs.writeFileSync(path.join(dist,'.nojekyll'),'');
  require('./build-fonts.cjs')();
- console.log(`Built dist/: home, ${files.length} project pages from one template, public assets, styles, scripts, fonts and metadata.`);
+ console.log(`Built ${path.relative(root,dist)}/: home, ${files.length} project pages from one template, public assets, styles, scripts, fonts and metadata.`);
 })().catch(e=>{console.error(e);process.exitCode=1;});

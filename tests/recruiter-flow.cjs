@@ -2,13 +2,14 @@
 const assert = require('node:assert/strict');
 const {withSite,withBrowsers}=require('./helpers/browser.cjs');
 const {projectOrder}=require('../src/content/projects.json');
-const moreProjectCount=projectOrder.length-4;
+const featuredCount=5;
+const moreProjectCount=projectOrder.length-featuredCount;
 let base;
 (async () => {
   await withSite(async url=>{base=url;await withBrowsers(async(engine,browser)=>{
     const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
     await page.goto(base);
-    assert.equal(await page.locator('.release').count(), 4);
+    assert.equal(await page.locator('.release').count(), featuredCount);
     assert.equal(await page.locator('.more-work details').count(), 0);
     assert.equal(await page.locator('.more-project:visible').count(), moreProjectCount);
     await page.locator('.more-project').first().focus();

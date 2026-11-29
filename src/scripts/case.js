@@ -117,7 +117,7 @@ function installImageViewer() {
   canvas.addEventListener('pointermove',event=>{if(drag){canvas.scrollLeft=drag.left+drag.x-event.clientX;canvas.scrollTop=drag.top+drag.y-event.clientY;}});
   const endDrag=()=>{drag=null;canvas.classList.remove('is-dragging');};
   canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);canvas.addEventListener('lostpointercapture',endDrag);
-  document.querySelectorAll('.visual-frame, .comparison-image, .ui-stage .final-mockup, .state-frame, .crop-frame').forEach(frame=>{
+  document.querySelectorAll('.visual-frame, .comparison-image, .ui-stage .final-mockup, .screen-shot, .state-frame, .crop-frame').forEach(frame=>{
     const source=frame.querySelector('img');if(!source)return;
     frame.classList.add('zoomable-frame');
     const button=document.createElement('button');button.type='button';button.className='image-zoom';

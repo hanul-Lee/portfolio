@@ -52,3 +52,7 @@ Thumbs.db
 /.impeccable/
 /PRODUCT.md
 /DESIGN.md
+
+# Local portfolio variants (backup homes not deployed) and their builds
+/src/variants/
+/dist-*/
