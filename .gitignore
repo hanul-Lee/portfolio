@@ -56,3 +56,6 @@ Thumbs.db
 # Local portfolio variants (backup homes not deployed) and their builds
 /src/variants/
 /dist-*/
+
+# Separate local project (own git repo), not part of this site
+/sites/usability-lab/
