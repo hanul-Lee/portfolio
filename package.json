@@ -17,6 +17,7 @@
     "build:styles": "node scripts/build-styles.cjs",
     "fonts": "node scripts/build-fonts.cjs",
     "og": "node scripts/build-og-image.cjs",
+    "pdf": "node scripts/build-portfolio-pdf.cjs",
     "prune:styles": "node scripts/maintenance/prune-styles.cjs",
     "test": "node tests/content-audit.cjs && node tests/font-audit.cjs",
     "test:static": "node tests/static-site.cjs",

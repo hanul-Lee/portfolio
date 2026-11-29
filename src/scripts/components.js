@@ -3,7 +3,7 @@
   const isHome = document.body.classList.contains('portfolio-home');
   const homeLink = isHome ? '#top' : 'index.html';
   const sectionLink = (id) => `${isHome ? '' : 'index.html'}#${id}`;
-  const pdfLink = 'assets/portfolio.pdf?v=20261124-refined';
+  const pdfLink = 'assets/portfolio.pdf?v=20261129-submit';
   const logo = `<a class="logo" href="${homeLink}">HANUL<span aria-hidden="true">●</span></a>`;
 
   document.querySelector('[data-site-header]:empty')?.insertAdjacentHTML('afterbegin', `
