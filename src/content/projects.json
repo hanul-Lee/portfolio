@@ -776,7 +776,7 @@
             [
               "Tokens Studio JSON 일부",
               "primitive·semantic 토큰을 정리한 JSON과, Figma API로 생성한 변수 목록입니다.",
-              "assets/cases/public-concepts/ds-tokens-json.svg"
+              "assets/cases/logo-updated/ds-tokens-json-logo20261201-1600w.webp"
             ]
           ],
           "note": "semantic 열은 역할을 한국어로 풀어 적었습니다. JSON과 변수 목록은 구조를 보여 주기 위해 다시 정리한 설명용 화면입니다."
@@ -790,17 +790,17 @@
             [
               "Markdown 기준 문서 일부",
               "레이아웃·상태·컴포넌트·용어 규칙을 적은 기준 문서의 일부입니다.",
-              "assets/cases/public-concepts/ds-guide-md.svg"
+              "assets/cases/logo-updated/ds-guide-md-logo20261201-1600w.webp"
             ],
             [
               "같은 기준으로 확장한 메뉴",
               "기준 메뉴 1개와 AI가 확장한 11개 메뉴를 나란히 놓아, 같은 구조가 이어지는 모습을 보여 줍니다.",
-              "assets/cases/public-concepts/ds-menus.svg"
+              "assets/cases/logo-updated/ds-menus-logo20261201-1600w.webp"
             ],
             [
               "AI 결과에서 직접 고친 오류",
               "기준 문서와 어긋난 간격·상태 표현·용어를 찾아 고친 전후 화면입니다.",
-              "assets/cases/public-concepts/ds-ai-fixes.svg"
+              "assets/cases/logo-updated/ds-ai-fixes-logo20261201-1600w.webp"
             ]
           ],
           "note": "업무 관리 시스템의 실제 화면 대신, 작업 방식을 설명하기 위해 다시 그린 화면과 가상 데이터를 사용합니다."
@@ -865,14 +865,14 @@
       "uiTitle": "작업 카드는 가볍게, 진행 상태는 분명하게",
       "uiText": "개인 프로토타입의 어두운 보드·주황색 동작·분야별 컬럼과 상단 이미지 카드를 기준으로 구성했습니다. 카드의 업무 내용·썸네일·담당자 정보는 예시로 대체했습니다.",
       "finalVisual": [
-        "assets/cases/data-samples/kanban-board.svg",
-        "개인 칸반 보드 · 원래 UI 구성 참고",
-        "어두운 보드·주황 동작·분야별 컬럼 · 예시 카드와 썸네일",
+        "assets/cases/logo-updated/kanban-board-logo20261201-2560w.webp",
+        "개인 칸반 보드 · 수정 원본",
+        "어두운 보드와 분야별 컬럼 · 작업 카드와 상태",
         "landscape"
       ],
       "visuals": [
         [
-          "assets/cases/original-public/kanban-create-414w.webp",
+          "assets/cases/logo-updated/kanban-create-logo20261201-828w.webp",
           "작업 추가 · 개인 프로젝트 원본",
           "제목·설명·첨부·담당자·상태·일정 입력",
           "portrait"
@@ -929,17 +929,17 @@
         "intro": "정지 화면 대신 카드 이동의 세 순간을 같은 크기로 나란히 놓았습니다.",
         "items": [
           [
-            "assets/cases/data-samples/kanban-move-before.svg",
+            "assets/cases/logo-updated/kanban-move-before-logo20261201-2560w.webp",
             "이동 전",
             "디자인 컬럼의 예시 카드를 확인합니다."
           ],
           [
-            "assets/cases/data-samples/kanban-move-drag.svg",
+            "assets/cases/logo-updated/kanban-move-drag-logo20261201-2560w.webp",
             "이동 중",
-            "컬럼 사이에서 이동하는 카드를 주황 테두리로 표시한 설명용 상태입니다."
+            "컬럼 사이에서 이동하는 카드를 주황 테두리로 표시한 상태입니다."
           ],
           [
-            "assets/cases/data-samples/kanban-move-after.svg",
+            "assets/cases/logo-updated/kanban-move-after-logo20261201-2560w.webp",
             "이동 후",
             "카드가 퍼블리싱 컬럼으로 옮겨지고 컬럼별 개수가 바뀝니다."
           ]
@@ -1629,7 +1629,7 @@
         "eyebrow": "메뉴 대안 선택",
         "title": "메뉴는 구분하되, 지도는 가리지 않기",
         "intro": "세 안을 메뉴 식별성 · 지도 가림 · 흰 글자 가독성 세 기준으로 비교했습니다. 최종 결정은 회의 투표로 했고, 아래는 각 안을 비교한 근거입니다.",
-        "image": "assets/cases/1017/platform-menu-options-2560w.webp",
+        "image": "assets/cases/1017/platform-menu-options-logo20261201-2560w.webp",
         "alt": "흰색·검정·반투명 검정 메뉴 대안과 반투명 검정 선택안",
         "options": [
           [
@@ -1715,22 +1715,28 @@
         ]
       ],
       "finalVisual": [
-        "assets/cases/platform-9-2493w.webp",
+        "assets/cases/platform-9-logo20261201-2560w.webp",
         "지도와 업무 메뉴가 연결된 실제 설계 화면",
         "지도와 공통 메뉴, 시뮬레이션 유형 선택 화면",
         "landscape"
       ],
       "visuals": [
         [
-          "assets/cases/public/platform-device-1046w.webp",
+          "assets/cases/public/platform-device-logo20261201-2091w.webp",
           "지도 기반 통합 화면",
           "공정·구조물·영상 데이터를 같은 위치 기준으로 연결한 화면",
           "landscape"
         ],
         [
-          "assets/cases/1017/platform-video-2294w.webp",
+          "assets/cases/1017/platform-video-logo20261201-2560w.webp",
           "실감형 영상·시뮬레이션 영상",
           "주행 영상과 시설별 영상 탐색 화면",
+          "landscape"
+        ],
+        [
+          "assets/cases/logo-updated/platform-stockyard-logo20261201-2560w.webp",
+          "지도 위 부재·야적장 정보",
+          "지도와 자료 패널·목록을 함께 확인하는 화면",
           "landscape"
         ]
       ],
@@ -1802,20 +1808,13 @@
           {
             "shots": [
               {
-                "image": "assets/cases/platform-9-2493w.webp",
+                "image": "assets/cases/platform-9-logo20261201-2560w.webp",
                 "alt": "지도와 메뉴가 함께 있는 전체 화면",
                 "caption": "전체 화면 · 하단이 업무 메뉴"
               },
               {
-                "image": "assets/cases/1017/platform-menu-2560w.webp",
+                "image": "assets/cases/1017/platform-menu-logo20261201-1880w.webp",
                 "alt": "현장 설명·사업 관리 메뉴 확대",
-                "crop": {
-                  "aspect": 3.1411042944785277,
-                  "x": 0.17,
-                  "y": 0.28,
-                  "w": 0.66,
-                  "h": 0.46
-                },
                 "caption": "확대 · 메뉴 선택 영역"
               }
             ],
@@ -1874,18 +1873,24 @@
             "지도 위 CCTV 목록과 현장 영상"
           ],
           [
-            "assets/cases/public/platform-role-office-550w.webp",
+            "assets/cases/public/platform-role-office-logo20261201-1099w.webp",
             "본사 담당자",
             "공정 3D 현황과 투입 목록"
           ],
           [
-            "assets/cases/public/platform-role-guest-550w.webp",
+            "assets/cases/public/platform-role-guest-logo20261201-1100w.webp",
             "외부 이해관계자",
             "주행 시뮬레이션과 공정표"
           ]
         ],
         "note": "실제 노선명과 사내 주소는 흐리게 처리했습니다."
-      }
+      },
+      "heroVisual": [
+        "assets/cases/logo-updated/platform-cover-logo20261201-2091w.webp",
+        "지도 기반 통합 관리 플랫폼 대표 화면",
+        "메뉴·자료 패널과 지도 화면의 구성",
+        "landscape"
+      ]
     },
     "dashboard": {
       "briefFacts": [
@@ -2562,23 +2567,53 @@
         "initial": "캐릭터와 기록 결과를 중심으로 한 정보 밀도가 낮은 홈",
         "feedback": "캐릭터가 기록 버튼보다 먼저 눈에 들어와, 제가 홈 우선순위 변경을 제안했습니다. 캐릭터는 남기되 진행률 옆 보조 요소로 줄였습니다.",
         "final": "진행률·빠른 기록·오늘의 일정을 우선 배치한 행동 중심 홈",
-        "initialImage": "assets/cases/before-pet-610w.webp",
-        "finalImage": "assets/cases/after-pet-610w.webp"
+        "initialImage": "assets/cases/before-pet-logo20261201-635w.webp",
+        "finalImage": "assets/cases/after-pet-logo20261201-635w.webp"
       },
       "ui": "pet",
       "uiTitle": "홈에서 바로 기록하기",
       "uiText": "오늘의 돌봄 진행률 → 빠른 기록 → 오늘 일정 순서로 홈을 구성했습니다.",
       "finalVisual": [
-        "assets/cases/pet-9-600w.webp",
+        "assets/cases/logo-updated/pet-device-logo20261201-924w.webp",
         "오늘의 돌봄 최종 화면",
         "진행률·빠른 기록·오늘의 일정을 배치한 모바일 홈입니다.",
         "portrait"
       ],
       "visuals": [
         [
-          "assets/cases/pet-6-2560w.webp",
+          "assets/cases/logo-updated/pet-visual-system-logo20261201-1920w.webp",
           "Visual System",
           "브랜드 컬러와 카드 레이아웃을 적용한 주요 모바일 UI"
+        ],
+        [
+          "assets/cases/logo-updated/pet-home-filled-logo20261201-360w.webp",
+          "오늘의 소임 · 일정 있음",
+          "진행률과 즉시 기록, 오늘 일정을 한 화면에서 확인",
+          "portrait"
+        ],
+        [
+          "assets/cases/logo-updated/pet-home-empty-logo20261201-360w.webp",
+          "오늘의 소임 · 빈 상태",
+          "일정이 없는 날의 안내와 소임 추가 진입",
+          "portrait"
+        ],
+        [
+          "assets/cases/logo-updated/pet-plan-add-logo20261201-360w.webp",
+          "새로운 소임 추가",
+          "항목·예정 시간·메모를 한 패널에서 입력",
+          "portrait"
+        ],
+        [
+          "assets/cases/logo-updated/pet-weekly-logo20261201-360w.webp",
+          "실록 · 주간",
+          "날짜별 돌봄 기록과 일정을 확인하는 긴 화면",
+          "portrait"
+        ],
+        [
+          "assets/cases/logo-updated/pet-calendar-logo20261201-745w.webp",
+          "실록 · 달력",
+          "달력과 날짜별 기록을 함께 확인",
+          "portrait"
         ]
       ],
       "impact": {
@@ -2687,7 +2722,13 @@
           "결과 추가 예정",
           "테스트를 마치면 참여자 수·조건, 발견한 문제, 수정 전후 화면을 이 자리에 정리합니다."
         ]
-      }
+      },
+      "heroVisual": [
+        "assets/cases/logo-updated/pet-device-logo20261201-924w.webp",
+        "댕냥실록 · 오늘의 소임",
+        "오늘의 진행률·즉시 기록·일정을 모은 모바일 홈",
+        "portrait"
+      ]
     },
     "intranet-day": {
       "evidenceLabel": "개발 연습의 범위",

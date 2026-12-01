@@ -8,6 +8,9 @@ const {withSite,withBrowsers,preparePage}=require('./helpers/browser.cjs');
   await page.waitForFunction(()=>document.querySelector('.viewer-scale').textContent.endsWith('%'));
   const state=()=>page.locator('.image-viewer').evaluate(dialog=>{const image=dialog.querySelector('img'),canvas=dialog.querySelector('.viewer-canvas'),r=image.getBoundingClientRect(),c=getComputedStyle(canvas);return {open:dialog.open,width:r.width,height:r.height,availableWidth:canvas.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),availableHeight:canvas.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),nativeWidth:image.naturalWidth,left:canvas.scrollLeft,fit:dialog.querySelector('[data-view="fit"]').getAttribute('aria-pressed')};});
   let view=await state();assert.ok(view.open&&view.width<=view.availableWidth+1&&view.height<=view.availableHeight+1,name+' fit '+width);
+  const full=await trigger.evaluate(button=>{const source=button.parentElement.querySelector('img');return {url:new URL(source.dataset.fullSrc||source.src,location.href).href,width:Number(source.dataset.fullWidth)||0};});
+  assert.equal(await page.locator('.viewer-canvas img').evaluate(image=>image.src),full.url,name+' viewer uses original source');
+  if(full.width)assert.equal(view.nativeWidth,full.width,name+' original resolution retained');
   const dialog=await page.locator('.image-viewer').boundingBox();assert.ok(dialog.x>=0&&dialog.x+dialog.width<=width+1&&dialog.y>=0&&dialog.y+dialog.height<=901,name+' dialog bounds '+width);
   for(const button of await page.locator('.image-viewer button').all()){const b=await button.boundingBox();assert.ok(b.x>=dialog.x&&b.x+b.width<=dialog.x+dialog.width+1,name+' controls fit '+width);}
   await page.locator('[data-view="actual"]').click();view=await state();assert.ok(Math.abs(view.width-view.nativeWidth)<1,name+' natural size '+width);

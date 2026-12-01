@@ -37,9 +37,10 @@ const escape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/
 function responsive(html){
  return html.replace(/<img\b[^>]*>/g,tag=>{
   const source=tag.match(/\bsrc="([^"]+)"/)?.[1],image=images.get(source);if(!image)return tag;
-  tag=tag.replace(/\s(?:width|height|srcset|sizes)="[^"]*"/g,'').replace(`src="${source}"`,`src="${image.src}"`);
-  return tag.replace(/\s*\/?\>$/,` width="${image.width}" height="${image.height}" srcset="${image.variants.map(v=>`${v.src} ${v.width}w`).join(', ')}" sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1100px) 90vw, 60vw">`);
- }).replace(/(<div class="more-project-thumb"><img[^>]* sizes=")[^"]*/g,'$1(max-width: 800px) calc(100vw - 40px), (max-width: 1100px) 45vw, 30vw').replace(/(<div class="next-preview"><img[^>]* sizes=")[^"]*/g,'$1(max-width: 600px) 96px, 160px');
+  tag=tag.replace(/\s(?:width|height|srcset|sizes|data-full-src|data-full-width|data-full-height)="[^"]*"/g,'').replace(`src="${source}"`,`src="${image.src}"`);
+  const full=image.zoom?` data-full-src="${image.zoom}" data-full-width="${image.zoomWidth}" data-full-height="${image.zoomHeight}"`:'';
+  return tag.replace(/\s*\/?\>$/,` width="${image.width}" height="${image.height}" srcset="${image.variants.map(v=>`${v.src} ${v.width}w`).join(', ')}" sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1100px) 90vw, 60vw"${full}>`);
+ }).replace(/(<div class="more-project-thumb"><img[^>]* sizes=")[^"]*/g,'$1(max-width: 800px) calc(100vw - 40px), (max-width: 1100px) 45vw, 30vw').replace(/(<div class="next-preview"><img[^>]* sizes=")[^"]*/g,'$1(max-width: 600px) 96px, 160px').replace(/<a\b[^>]*\bhref="(assets\/[^\"]+)"[^>]*>/g,(tag,source)=>images.get(source)?.zoom?tag.replace(`href="${source}"`,`href="${images.get(source).zoom}"`):tag);
 }
 function metadata(html,file){
  html=html.replace(/\s*<meta (?:property="og:(?:image(?::[\w]+)?|url)"|name="twitter:[^"]+")[^>]*>/g,'').replace(/\s*<link rel="canonical"[^>]*>/g,'');
@@ -67,7 +68,7 @@ function copyAssets(){
  const files=new Set();
  for(const url of references){
   if(url==='assets/fonts/fonts.css')continue;
-  const image=images.get(url);if(image)image.variants.forEach(v=>files.add(v.src));else files.add(url);
+  const image=images.get(url);if(image){image.variants.forEach(v=>files.add(v.src));if(image.zoom)files.add(image.zoom);}else files.add(url);
  }
  for(const url of files){
   if(!/^assets\/[\w/.-]+$/.test(url)||url.split('/').some(part=>part==='..'||part==='.'||part.startsWith('.')))throw Error('Unsafe asset path');

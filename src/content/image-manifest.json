@@ -1,84 +1,88 @@
 {
   "assets/cases/1017/platform-menu-options.png": {
-    "src": "assets/cases/1017/platform-menu-options-2560w.webp",
+    "src": "assets/cases/1017/platform-menu-options-logo20261201-2560w.webp",
     "width": 2560,
     "height": 1440,
     "variants": [
       {
-        "src": "assets/cases/1017/platform-menu-options-480w.webp",
+        "src": "assets/cases/1017/platform-menu-options-logo20261201-480w.webp",
         "width": 480,
         "height": 270
       },
       {
-        "src": "assets/cases/1017/platform-menu-options-960w.webp",
+        "src": "assets/cases/1017/platform-menu-options-logo20261201-960w.webp",
         "width": 960,
         "height": 540
       },
       {
-        "src": "assets/cases/1017/platform-menu-options-1920w.webp",
+        "src": "assets/cases/1017/platform-menu-options-logo20261201-1920w.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "assets/cases/1017/platform-menu-options-2560w.webp",
+        "src": "assets/cases/1017/platform-menu-options-logo20261201-2560w.webp",
         "width": 2560,
         "height": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/platform-menu-options-f27ea138fec1.png",
+    "zoomWidth": 3840,
+    "zoomHeight": 2160
   },
   "assets/cases/1017/platform-menu.png": {
-    "src": "assets/cases/1017/platform-menu-2560w.webp",
-    "width": 2560,
-    "height": 815,
+    "src": "assets/cases/1017/platform-menu-logo20261201-1880w.webp",
+    "width": 1880,
+    "height": 460,
     "variants": [
       {
-        "src": "assets/cases/1017/platform-menu-480w.webp",
+        "src": "assets/cases/1017/platform-menu-logo20261201-480w.webp",
         "width": 480,
-        "height": 153
+        "height": 117
       },
       {
-        "src": "assets/cases/1017/platform-menu-960w.webp",
+        "src": "assets/cases/1017/platform-menu-logo20261201-960w.webp",
         "width": 960,
-        "height": 306
+        "height": 235
       },
       {
-        "src": "assets/cases/1017/platform-menu-1920w.webp",
-        "width": 1920,
-        "height": 611
-      },
-      {
-        "src": "assets/cases/1017/platform-menu-2560w.webp",
-        "width": 2560,
-        "height": 815
+        "src": "assets/cases/1017/platform-menu-logo20261201-1880w.webp",
+        "width": 1880,
+        "height": 460
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/platform-menu-c3adca75ed79.png",
+    "zoomWidth": 1880,
+    "zoomHeight": 460
   },
   "assets/cases/1017/platform-video.png": {
-    "src": "assets/cases/1017/platform-video-2294w.webp",
-    "width": 2294,
-    "height": 1072,
+    "src": "assets/cases/1017/platform-video-logo20261201-2560w.webp",
+    "width": 2560,
+    "height": 1440,
     "variants": [
       {
-        "src": "assets/cases/1017/platform-video-480w.webp",
+        "src": "assets/cases/1017/platform-video-logo20261201-480w.webp",
         "width": 480,
-        "height": 224
+        "height": 270
       },
       {
-        "src": "assets/cases/1017/platform-video-960w.webp",
+        "src": "assets/cases/1017/platform-video-logo20261201-960w.webp",
         "width": 960,
-        "height": 449
+        "height": 540
       },
       {
-        "src": "assets/cases/1017/platform-video-1920w.webp",
+        "src": "assets/cases/1017/platform-video-logo20261201-1920w.webp",
         "width": 1920,
-        "height": 897
+        "height": 1080
       },
       {
-        "src": "assets/cases/1017/platform-video-2294w.webp",
-        "width": 2294,
-        "height": 1072
+        "src": "assets/cases/1017/platform-video-logo20261201-2560w.webp",
+        "width": 2560,
+        "height": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/platform-video-8bc6a16e4087.png",
+    "zoomWidth": 3840,
+    "zoomHeight": 2160
   },
   "assets/cases/20261024/ui-colors-reviewed.webp": {
     "src": "assets/cases/20261024/ui-colors-reviewed-2560w.webp",
@@ -189,38 +193,44 @@
     ]
   },
   "assets/cases/after-pet.png": {
-    "src": "assets/cases/after-pet-610w.webp",
-    "width": 610,
+    "src": "assets/cases/after-pet-logo20261201-635w.webp",
+    "width": 635,
     "height": 1320,
     "variants": [
       {
-        "src": "assets/cases/after-pet-480w.webp",
+        "src": "assets/cases/after-pet-logo20261201-480w.webp",
         "width": 480,
-        "height": 1039
+        "height": 998
       },
       {
-        "src": "assets/cases/after-pet-610w.webp",
-        "width": 610,
+        "src": "assets/cases/after-pet-logo20261201-635w.webp",
+        "width": 635,
         "height": 1320
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/after-pet-614cfae8de24.png",
+    "zoomWidth": 635,
+    "zoomHeight": 1320
   },
   "assets/cases/before-pet.png": {
-    "src": "assets/cases/before-pet-610w.webp",
-    "width": 610,
+    "src": "assets/cases/before-pet-logo20261201-635w.webp",
+    "width": 635,
     "height": 1320,
     "variants": [
       {
-        "src": "assets/cases/before-pet-480w.webp",
+        "src": "assets/cases/before-pet-logo20261201-480w.webp",
         "width": 480,
-        "height": 1039
+        "height": 998
       },
       {
-        "src": "assets/cases/before-pet-610w.webp",
-        "width": 610,
+        "src": "assets/cases/before-pet-logo20261201-635w.webp",
+        "width": 635,
         "height": 1320
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/before-pet-83d59e1350ca.png",
+    "zoomWidth": 635,
+    "zoomHeight": 1320
   },
   "assets/cases/pet-6.jpg": {
     "src": "assets/cases/pet-6-2560w.webp",
@@ -267,31 +277,34 @@
     ]
   },
   "assets/cases/platform-9.png": {
-    "src": "assets/cases/platform-9-2493w.webp",
-    "width": 2493,
-    "height": 1225,
+    "src": "assets/cases/platform-9-logo20261201-2560w.webp",
+    "width": 2560,
+    "height": 720,
     "variants": [
       {
-        "src": "assets/cases/platform-9-480w.webp",
+        "src": "assets/cases/platform-9-logo20261201-480w.webp",
         "width": 480,
-        "height": 236
+        "height": 135
       },
       {
-        "src": "assets/cases/platform-9-960w.webp",
+        "src": "assets/cases/platform-9-logo20261201-960w.webp",
         "width": 960,
-        "height": 472
+        "height": 270
       },
       {
-        "src": "assets/cases/platform-9-1920w.webp",
+        "src": "assets/cases/platform-9-logo20261201-1920w.webp",
         "width": 1920,
-        "height": 943
+        "height": 540
       },
       {
-        "src": "assets/cases/platform-9-2493w.webp",
-        "width": 2493,
-        "height": 1225
+        "src": "assets/cases/platform-9-logo20261201-2560w.webp",
+        "width": 2560,
+        "height": 720
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/platform-9-ca764e011646.png",
+    "zoomWidth": 7680,
+    "zoomHeight": 2160
   },
   "assets/hero-data-flow-v2.png": {
     "src": "assets/hero-data-flow-v2-1672w.webp",
@@ -340,7 +353,10 @@
         "width": 2560,
         "height": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/skyautonet05-f01cb71d828a.jpg",
+    "zoomWidth": 3840,
+    "zoomHeight": 2160
   },
   "assets/pp/skyautonet/skyautonet06.jpg": {
     "src": "assets/pp/skyautonet/skyautonet06-2560w.webp",
@@ -367,7 +383,10 @@
         "width": 2560,
         "height": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/skyautonet06-205dcda2ae3f.jpg",
+    "zoomWidth": 3840,
+    "zoomHeight": 2160
   },
   "assets/pp/tescom/38.jpg": {
     "src": "assets/pp/tescom/38-2560w.webp",
@@ -394,7 +413,10 @@
         "width": 2560,
         "height": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/38-cb690ca8caad.jpg",
+    "zoomWidth": 3840,
+    "zoomHeight": 2160
   },
   "assets/pp/tescom/39.jpg": {
     "src": "assets/pp/tescom/39-2560w.webp",
@@ -421,7 +443,10 @@
         "width": 2560,
         "height": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/39-7d2a4ff0dfc1.jpg",
+    "zoomWidth": 3840,
+    "zoomHeight": 2160
   },
   "assets/cases/public-concepts/tbm-journal.svg": {
     "src": "assets/cases/public-concepts/tbm-journal.svg",
@@ -772,7 +797,10 @@
         "src": "assets/cases/intranet-day/home.webp",
         "width": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/home-034cc2bb4f95.webp",
+    "zoomWidth": 1440,
+    "zoomHeight": 1171
   },
   "assets/cases/intranet-day/code.webp": {
     "src": "assets/cases/intranet-day/code.webp",
@@ -787,7 +815,10 @@
         "src": "assets/cases/intranet-day/code.webp",
         "width": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/code-30c91fa33ab5.webp",
+    "zoomWidth": 1440,
+    "zoomHeight": 1171
   },
   "assets/cases/intranet-day/approval.webp": {
     "src": "assets/cases/intranet-day/approval.webp",
@@ -802,7 +833,10 @@
         "src": "assets/cases/intranet-day/approval.webp",
         "width": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/approval-ee45e30f8d40.webp",
+    "zoomWidth": 1440,
+    "zoomHeight": 1622
   },
   "assets/cases/intranet-day/members.webp": {
     "src": "assets/cases/intranet-day/members.webp",
@@ -817,7 +851,10 @@
         "src": "assets/cases/intranet-day/members.webp",
         "width": 1440
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/members-69630c32e4b7.webp",
+    "zoomWidth": 1440,
+    "zoomHeight": 1177
   },
   "assets/cases/pet-screens.png": {
     "src": "assets/cases/pet-screens-2180w.webp",
@@ -909,7 +946,10 @@
         "width": 780,
         "height": 1788
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-01-efd28a74142f.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1788
   },
   "assets/cases/settle/settle-02.png": {
     "src": "assets/cases/settle/settle-02-780w.webp",
@@ -926,7 +966,10 @@
         "width": 780,
         "height": 1688
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-02-a33218c8beb3.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1688
   },
   "assets/cases/settle/settle-03.png": {
     "src": "assets/cases/settle/settle-03-780w.webp",
@@ -943,7 +986,10 @@
         "width": 780,
         "height": 1936
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-03-f3c4c9f23610.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1936
   },
   "assets/cases/settle/settle-04.png": {
     "src": "assets/cases/settle/settle-04-780w.webp",
@@ -960,7 +1006,10 @@
         "width": 780,
         "height": 1902
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-04-393553dd891d.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1902
   },
   "assets/cases/settle/settle-05.png": {
     "src": "assets/cases/settle/settle-05-780w.webp",
@@ -977,7 +1026,10 @@
         "width": 780,
         "height": 1768
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-05-44c61b66d233.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1768
   },
   "assets/cases/settle/settle-06.png": {
     "src": "assets/cases/settle/settle-06-780w.webp",
@@ -994,7 +1046,10 @@
         "width": 780,
         "height": 1878
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-06-ef9da9480c51.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1878
   },
   "assets/cases/settle/settle-07.png": {
     "src": "assets/cases/settle/settle-07-780w.webp",
@@ -1011,7 +1066,10 @@
         "width": 780,
         "height": 1708
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-07-84f6bce2c6fd.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1708
   },
   "assets/cases/settle/settle-08.png": {
     "src": "assets/cases/settle/settle-08-780w.webp",
@@ -1028,7 +1086,10 @@
         "width": 780,
         "height": 1828
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-08-02e111e51d9a.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1828
   },
   "assets/cases/settle/settle-09.png": {
     "src": "assets/cases/settle/settle-09-780w.webp",
@@ -1045,7 +1106,10 @@
         "width": 780,
         "height": 1823
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-09-cda6b1998ffc.png",
+    "zoomWidth": 780,
+    "zoomHeight": 1823
   },
   "assets/cases/settle/settle-10.png": {
     "src": "assets/cases/settle/settle-10-780w.webp",
@@ -1062,7 +1126,10 @@
         "width": 780,
         "height": 2190
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-10-e29038be49d0.png",
+    "zoomWidth": 780,
+    "zoomHeight": 2190
   },
   "assets/cases/settle/settle-11.png": {
     "src": "assets/cases/settle/settle-11-780w.webp",
@@ -1079,7 +1146,10 @@
         "width": 780,
         "height": 2162
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-11-c6cb944234ed.png",
+    "zoomWidth": 780,
+    "zoomHeight": 2162
   },
   "assets/cases/settle/settle-flow-board.png": {
     "src": "assets/cases/settle/settle-flow-board-2560w.webp",
@@ -1106,7 +1176,10 @@
         "width": 2560,
         "height": 5233
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/settle-flow-board-29c64d1b1ea0.png",
+    "zoomWidth": 2560,
+    "zoomHeight": 5233
   },
   "assets/cases/original-public/kanban-create.webp": {
     "src": "assets/cases/original-public/kanban-create-414w.webp",
@@ -1145,7 +1218,10 @@
         "width": 990,
         "height": 670
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/tescom-cover-95dcd1309d3d.png",
+    "zoomWidth": 990,
+    "zoomHeight": 670
   },
   "assets/cases/public/skyautonet-cover.png": {
     "src": "assets/cases/public/skyautonet-cover-930w.webp",
@@ -1162,7 +1238,10 @@
         "width": 930,
         "height": 810
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/skyautonet-cover-8e582a316561.png",
+    "zoomWidth": 930,
+    "zoomHeight": 810
   },
   "assets/cases/public/skyautonet-brand.png": {
     "src": "assets/cases/public/skyautonet-brand-1720w.webp",
@@ -1184,29 +1263,40 @@
         "width": 1720,
         "height": 680
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/skyautonet-brand-e9da0d085e10.png",
+    "zoomWidth": 1720,
+    "zoomHeight": 680
   },
   "assets/cases/public/platform-device.png": {
-    "src": "assets/cases/public/platform-device-1046w.webp",
-    "width": 1046,
-    "height": 644,
+    "src": "assets/cases/public/platform-device-logo20261201-2091w.webp",
+    "width": 2091,
+    "height": 1284,
     "variants": [
       {
-        "src": "assets/cases/public/platform-device-480w.webp",
+        "src": "assets/cases/public/platform-device-logo20261201-480w.webp",
         "width": 480,
-        "height": 296
+        "height": 295
       },
       {
-        "src": "assets/cases/public/platform-device-960w.webp",
+        "src": "assets/cases/public/platform-device-logo20261201-960w.webp",
         "width": 960,
-        "height": 591
+        "height": 589
       },
       {
-        "src": "assets/cases/public/platform-device-1046w.webp",
-        "width": 1046,
-        "height": 644
+        "src": "assets/cases/public/platform-device-logo20261201-1920w.webp",
+        "width": 1920,
+        "height": 1179
+      },
+      {
+        "src": "assets/cases/public/platform-device-logo20261201-2091w.webp",
+        "width": 2091,
+        "height": 1284
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/platform-device-2f62bd20673c.png",
+    "zoomWidth": 2091,
+    "zoomHeight": 1284
   },
   "assets/cases/public/platform-role-site.png": {
     "src": "assets/cases/public/platform-role-site-549w.webp",
@@ -1223,41 +1313,60 @@
         "width": 549,
         "height": 377
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/platform-role-site-358e5a486af3.png",
+    "zoomWidth": 549,
+    "zoomHeight": 377
   },
   "assets/cases/public/platform-role-office.png": {
-    "src": "assets/cases/public/platform-role-office-550w.webp",
-    "width": 550,
-    "height": 377,
+    "src": "assets/cases/public/platform-role-office-logo20261201-1099w.webp",
+    "width": 1099,
+    "height": 752,
     "variants": [
       {
-        "src": "assets/cases/public/platform-role-office-480w.webp",
+        "src": "assets/cases/public/platform-role-office-logo20261201-480w.webp",
         "width": 480,
-        "height": 329
+        "height": 328
       },
       {
-        "src": "assets/cases/public/platform-role-office-550w.webp",
-        "width": 550,
-        "height": 377
+        "src": "assets/cases/public/platform-role-office-logo20261201-960w.webp",
+        "width": 960,
+        "height": 657
+      },
+      {
+        "src": "assets/cases/public/platform-role-office-logo20261201-1099w.webp",
+        "width": 1099,
+        "height": 752
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/platform-role-office-6ec763658a83.png",
+    "zoomWidth": 1099,
+    "zoomHeight": 752
   },
   "assets/cases/public/platform-role-guest.png": {
-    "src": "assets/cases/public/platform-role-guest-550w.webp",
-    "width": 550,
-    "height": 377,
+    "src": "assets/cases/public/platform-role-guest-logo20261201-1100w.webp",
+    "width": 1100,
+    "height": 752,
     "variants": [
       {
-        "src": "assets/cases/public/platform-role-guest-480w.webp",
+        "src": "assets/cases/public/platform-role-guest-logo20261201-480w.webp",
         "width": 480,
-        "height": 329
+        "height": 328
       },
       {
-        "src": "assets/cases/public/platform-role-guest-550w.webp",
-        "width": 550,
-        "height": 377
+        "src": "assets/cases/public/platform-role-guest-logo20261201-960w.webp",
+        "width": 960,
+        "height": 656
+      },
+      {
+        "src": "assets/cases/public/platform-role-guest-logo20261201-1100w.webp",
+        "width": 1100,
+        "height": 752
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/platform-role-guest-f5e5fc8d3ee1.png",
+    "zoomWidth": 1100,
+    "zoomHeight": 752
   },
   "assets/cases/public/tescom-devices.png": {
     "src": "assets/cases/public/tescom-devices-1700w.webp",
@@ -1279,7 +1388,10 @@
         "width": 1700,
         "height": 780
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/tescom-devices-97ed21385364.png",
+    "zoomWidth": 1700,
+    "zoomHeight": 780
   },
   "assets/cases/public/skyautonet-devices.png": {
     "src": "assets/cases/public/skyautonet-devices-1688w.webp",
@@ -1301,6 +1413,434 @@
         "width": 1688,
         "height": 758
       }
-    ]
+    ],
+    "zoom": "assets/cases/zoom-original/skyautonet-devices-c44136625236.png",
+    "zoomWidth": 1688,
+    "zoomHeight": 758
+  },
+  "assets/cases/logo-updated/platform-cover.png": {
+    "src": "assets/cases/logo-updated/platform-cover-logo20261201-2091w.webp",
+    "width": 2091,
+    "height": 1284,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/platform-cover-logo20261201-480w.webp",
+        "width": 480,
+        "height": 295
+      },
+      {
+        "src": "assets/cases/logo-updated/platform-cover-logo20261201-960w.webp",
+        "width": 960,
+        "height": 589
+      },
+      {
+        "src": "assets/cases/logo-updated/platform-cover-logo20261201-1920w.webp",
+        "width": 1920,
+        "height": 1179
+      },
+      {
+        "src": "assets/cases/logo-updated/platform-cover-logo20261201-2091w.webp",
+        "width": 2091,
+        "height": 1284
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/platform-cover-46bf64fdf618.png",
+    "zoomWidth": 2091,
+    "zoomHeight": 1284
+  },
+  "assets/cases/logo-updated/platform-stockyard.png": {
+    "src": "assets/cases/logo-updated/platform-stockyard-logo20261201-2560w.webp",
+    "width": 2560,
+    "height": 720,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/platform-stockyard-logo20261201-480w.webp",
+        "width": 480,
+        "height": 135
+      },
+      {
+        "src": "assets/cases/logo-updated/platform-stockyard-logo20261201-960w.webp",
+        "width": 960,
+        "height": 270
+      },
+      {
+        "src": "assets/cases/logo-updated/platform-stockyard-logo20261201-1920w.webp",
+        "width": 1920,
+        "height": 540
+      },
+      {
+        "src": "assets/cases/logo-updated/platform-stockyard-logo20261201-2560w.webp",
+        "width": 2560,
+        "height": 720
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/platform-stockyard-5441844db7d8.png",
+    "zoomWidth": 7680,
+    "zoomHeight": 2160
+  },
+  "assets/cases/logo-updated/kanban-move-drag.png": {
+    "src": "assets/cases/logo-updated/kanban-move-drag-logo20261201-2560w.webp",
+    "width": 2560,
+    "height": 1520,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/kanban-move-drag-logo20261201-480w.webp",
+        "width": 480,
+        "height": 285
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-drag-logo20261201-960w.webp",
+        "width": 960,
+        "height": 570
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-drag-logo20261201-1920w.webp",
+        "width": 1920,
+        "height": 1140
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-drag-logo20261201-2560w.webp",
+        "width": 2560,
+        "height": 1520
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/kanban-move-drag-b2e3155cffaf.png",
+    "zoomWidth": 3200,
+    "zoomHeight": 1900
+  },
+  "assets/cases/logo-updated/kanban-move-before.png": {
+    "src": "assets/cases/logo-updated/kanban-move-before-logo20261201-2560w.webp",
+    "width": 2560,
+    "height": 1520,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/kanban-move-before-logo20261201-480w.webp",
+        "width": 480,
+        "height": 285
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-before-logo20261201-960w.webp",
+        "width": 960,
+        "height": 570
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-before-logo20261201-1920w.webp",
+        "width": 1920,
+        "height": 1140
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-before-logo20261201-2560w.webp",
+        "width": 2560,
+        "height": 1520
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/kanban-move-before-42c96d5920f0.png",
+    "zoomWidth": 3200,
+    "zoomHeight": 1900
+  },
+  "assets/cases/logo-updated/kanban-board.png": {
+    "src": "assets/cases/logo-updated/kanban-board-logo20261201-2560w.webp",
+    "width": 2560,
+    "height": 1520,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/kanban-board-logo20261201-480w.webp",
+        "width": 480,
+        "height": 285
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-board-logo20261201-960w.webp",
+        "width": 960,
+        "height": 570
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-board-logo20261201-1920w.webp",
+        "width": 1920,
+        "height": 1140
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-board-logo20261201-2560w.webp",
+        "width": 2560,
+        "height": 1520
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/kanban-board-42c96d5920f0.png",
+    "zoomWidth": 3200,
+    "zoomHeight": 1900
+  },
+  "assets/cases/logo-updated/kanban-move-after.png": {
+    "src": "assets/cases/logo-updated/kanban-move-after-logo20261201-2560w.webp",
+    "width": 2560,
+    "height": 1520,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/kanban-move-after-logo20261201-480w.webp",
+        "width": 480,
+        "height": 285
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-after-logo20261201-960w.webp",
+        "width": 960,
+        "height": 570
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-after-logo20261201-1920w.webp",
+        "width": 1920,
+        "height": 1140
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-move-after-logo20261201-2560w.webp",
+        "width": 2560,
+        "height": 1520
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/kanban-move-after-8bf9568def44.png",
+    "zoomWidth": 3200,
+    "zoomHeight": 1900
+  },
+  "assets/cases/logo-updated/kanban-create.png": {
+    "src": "assets/cases/logo-updated/kanban-create-logo20261201-828w.webp",
+    "width": 828,
+    "height": 1548,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/kanban-create-logo20261201-480w.webp",
+        "width": 480,
+        "height": 897
+      },
+      {
+        "src": "assets/cases/logo-updated/kanban-create-logo20261201-828w.webp",
+        "width": 828,
+        "height": 1548
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/kanban-create-4e3b56489af2.png",
+    "zoomWidth": 828,
+    "zoomHeight": 1548
+  },
+  "assets/cases/logo-updated/ds-tokens-json.png": {
+    "src": "assets/cases/logo-updated/ds-tokens-json-logo20261201-1600w.webp",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/ds-tokens-json-logo20261201-480w.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "assets/cases/logo-updated/ds-tokens-json-logo20261201-960w.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "assets/cases/logo-updated/ds-tokens-json-logo20261201-1600w.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/ds-tokens-json-e751844bb0e3.png",
+    "zoomWidth": 1600,
+    "zoomHeight": 1200
+  },
+  "assets/cases/logo-updated/ds-menus.png": {
+    "src": "assets/cases/logo-updated/ds-menus-logo20261201-1600w.webp",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/ds-menus-logo20261201-480w.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "assets/cases/logo-updated/ds-menus-logo20261201-960w.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "assets/cases/logo-updated/ds-menus-logo20261201-1600w.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/ds-menus-706933e2ba58.png",
+    "zoomWidth": 1600,
+    "zoomHeight": 1200
+  },
+  "assets/cases/logo-updated/ds-guide-md.png": {
+    "src": "assets/cases/logo-updated/ds-guide-md-logo20261201-1600w.webp",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/ds-guide-md-logo20261201-480w.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "assets/cases/logo-updated/ds-guide-md-logo20261201-960w.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "assets/cases/logo-updated/ds-guide-md-logo20261201-1600w.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/ds-guide-md-16caa29f6f8e.png",
+    "zoomWidth": 1600,
+    "zoomHeight": 1200
+  },
+  "assets/cases/logo-updated/ds-ai-fixes.png": {
+    "src": "assets/cases/logo-updated/ds-ai-fixes-logo20261201-1600w.webp",
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/ds-ai-fixes-logo20261201-480w.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "assets/cases/logo-updated/ds-ai-fixes-logo20261201-960w.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "assets/cases/logo-updated/ds-ai-fixes-logo20261201-1600w.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/ds-ai-fixes-1b2b1a721059.png",
+    "zoomWidth": 1600,
+    "zoomHeight": 1200
+  },
+  "assets/cases/logo-updated/pet-device.png": {
+    "src": "assets/cases/logo-updated/pet-device-logo20261201-924w.webp",
+    "width": 924,
+    "height": 1768,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/pet-device-logo20261201-480w.webp",
+        "width": 480,
+        "height": 918
+      },
+      {
+        "src": "assets/cases/logo-updated/pet-device-logo20261201-924w.webp",
+        "width": 924,
+        "height": 1768
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/pet-device-f48413ca7c15.png",
+    "zoomWidth": 924,
+    "zoomHeight": 1768
+  },
+  "assets/cases/logo-updated/pet-visual-system.png": {
+    "src": "assets/cases/logo-updated/pet-visual-system-logo20261201-1920w.webp",
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/pet-visual-system-logo20261201-480w.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "src": "assets/cases/logo-updated/pet-visual-system-logo20261201-960w.webp",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "src": "assets/cases/logo-updated/pet-visual-system-logo20261201-1920w.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/pet-visual-system-aea68971b9b3.png",
+    "zoomWidth": 1920,
+    "zoomHeight": 1080
+  },
+  "assets/cases/logo-updated/pet-home-filled.png": {
+    "src": "assets/cases/logo-updated/pet-home-filled-logo20261201-360w.webp",
+    "width": 360,
+    "height": 932,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/pet-home-filled-logo20261201-360w.webp",
+        "width": 360,
+        "height": 932
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/pet-home-filled-b025e87a0683.png",
+    "zoomWidth": 360,
+    "zoomHeight": 932
+  },
+  "assets/cases/logo-updated/pet-home-empty.png": {
+    "src": "assets/cases/logo-updated/pet-home-empty-logo20261201-360w.webp",
+    "width": 360,
+    "height": 903,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/pet-home-empty-logo20261201-360w.webp",
+        "width": 360,
+        "height": 903
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/pet-home-empty-942230d9fe28.png",
+    "zoomWidth": 360,
+    "zoomHeight": 903
+  },
+  "assets/cases/logo-updated/pet-plan-add.png": {
+    "src": "assets/cases/logo-updated/pet-plan-add-logo20261201-360w.webp",
+    "width": 360,
+    "height": 875,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/pet-plan-add-logo20261201-360w.webp",
+        "width": 360,
+        "height": 875
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/pet-plan-add-5f1009da2a38.png",
+    "zoomWidth": 360,
+    "zoomHeight": 875
+  },
+  "assets/cases/logo-updated/pet-weekly.png": {
+    "src": "assets/cases/logo-updated/pet-weekly-logo20261201-360w.webp",
+    "width": 360,
+    "height": 1323,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/pet-weekly-logo20261201-360w.webp",
+        "width": 360,
+        "height": 1323
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/pet-weekly-69c94b43ffe5.png",
+    "zoomWidth": 360,
+    "zoomHeight": 1323
+  },
+  "assets/cases/logo-updated/pet-calendar.png": {
+    "src": "assets/cases/logo-updated/pet-calendar-logo20261201-745w.webp",
+    "width": 745,
+    "height": 1609,
+    "variants": [
+      {
+        "src": "assets/cases/logo-updated/pet-calendar-logo20261201-480w.webp",
+        "width": 480,
+        "height": 1037
+      },
+      {
+        "src": "assets/cases/logo-updated/pet-calendar-logo20261201-745w.webp",
+        "width": 745,
+        "height": 1609
+      }
+    ],
+    "zoom": "assets/cases/zoom-original/pet-calendar-7fb674e072fa.png",
+    "zoomWidth": 745,
+    "zoomHeight": 1609
   }
 }

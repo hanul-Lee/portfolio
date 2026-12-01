@@ -124,9 +124,9 @@ function installImageViewer() {
     button.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M7.5 10.5h6M10.5 7.5v6"/></svg><span>화면 확대</span>';
     button.setAttribute('aria-label',`${source.alt} 확대`);
     button.addEventListener('click',async()=>{
-      const current=++request;opener=button;mode='fit';image.hidden=true;image.src=source.src;image.alt=source.alt;
+      const current=++request;opener=button;mode='fit';image.hidden=true;image.style.visibility='hidden';image.src=source.dataset.fullSrc||source.src;image.alt=source.alt;
       canvas.replaceChildren(image);dialog.querySelector('#viewer-caption').textContent=source.alt;dialog.showModal();document.body.classList.add('viewer-open');
-      try{await image.decode();if(current!==request||!dialog.open)return;image.hidden=false;update(fitScale(),'fit');}
+      try{await image.decode();if(current!==request||!dialog.open)return;image.hidden=false;update(fitScale(),'fit');image.style.visibility='visible';}
       catch{if(current===request)dialog.querySelector('#viewer-caption').textContent='이미지를 불러오지 못했습니다. 닫은 뒤 다시 시도해 주세요.';}
     });
     frame.append(button);

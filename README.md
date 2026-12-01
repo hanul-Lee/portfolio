@@ -76,6 +76,10 @@ SCSS는 세 파일 모두 빌드하며 공통 CSS와 페이지별 CSS를 HTML에
 
 이미지는 `src/content/image-manifest.json`을 바탕으로 `srcset`, 표시 크기에 맞는 `sizes`, `width`·`height`를 생성합니다. 페이지에서 참조한 이미지와 그 변형만 `dist/assets`로 복사합니다. 최적화 전 원본과 미사용 이미지·백업 PDF는 `.local/image-sources/`에 로컬 보관합니다. 재인코딩은 원본이 있을 때 `npm run optimize:images`로 실행하고 다시 빌드합니다.
 
+2026-12-01 로고 수정본은 `python3 scripts/apply-logo-revisions.py`로 적용합니다. 다운로드의 `로고수정` 폴더를 읽고, 원본을 `.local/logo-revisions/20261201/`에 보관합니다. 대응표와 크롭 범위는 해당 폴더의 `applied.json`에 남으며, 중복인 51번은 48번으로 통합합니다. 수정 후에는 공개 빌드와 `PORTFOLIO_VARIANT=private node scripts/build-site.cjs`를 각각 실행합니다.
+
+이미지 적용 후 `python3 scripts/prepare-zoom-images.py`를 실행하면 확대 전용 원본을 준비합니다. 일반 화면은 반응형 WebP를 유지하고, 확대 버튼과 원본 보기 링크는 manifest의 `zoom` 경로를 사용합니다. `zoomWidth`·`zoomHeight`는 원본 픽셀 크기이며, 확대용 파일은 클릭할 때만 로드합니다. 이 작업 뒤 웹을 다시 빌드합니다.
+
 원본 글꼴은 `src/fonts/original/`에 보관합니다. 빌드는 실제 HTML·대체 텍스트·버튼 문구·CSS 문자를 수집해 가변 굵기와 레이아웃 기능·힌팅을 유지한 서브셋을 `dist/assets/fonts`에 생성합니다. 글꼴 파일과 CSS 버전은 콘텐츠 해시를 사용합니다. 원본이 지원하지 않던 문자는 시스템 글꼴을 사용합니다. 폰트만 갱신하려면 `npm run fonts`를 실행합니다.
 
 이미지 확대는 화면 맞춤·원본 크기·확대/축소를 지원합니다. 키보드 `+`·`-`는 배율, `0`은 화면 맞춤, `1`은 원본 크기, Escape는 닫기입니다. 큰 이미지는 마우스 드래그 또는 터치 스크롤로 이동합니다. 닫으면 확대 버튼으로 포커스가 돌아옵니다.
