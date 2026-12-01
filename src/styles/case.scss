@@ -1874,7 +1874,7 @@ body[data-project="tbm"] {
     border-radius: var(--radius-control);
   }
   .mock-window.final-mockup.landscape img {
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-small);
   }
   /* A pill radius here clipped the screenshot corners and the zoom button. */
   .comparison-image {
@@ -3143,7 +3143,7 @@ body[data-project="kanvan"] {
 }
 
 /* Case cover surfaces follow the existing project identities. */
-body[data-project="tbm"] .case-main .case-hero .case-cover { background: #edf2e9; }
+body[data-project="tbm"] .case-main .case-hero .case-cover { background: #edf0ff; }
 body[data-project="kanvan"] .case-main .case-hero .case-cover { background: #f2f0ed; }
 
 /* ---- Story blocks: flow, rationale, equal-size states, annotated crops and proposals ---- */
@@ -4516,5 +4516,166 @@ body[data-project="settle"] .case-main .case-body .gallery > .story-section.solu
 @media (max-width: 600px) {
   body[data-project="settle"] .case-main .case-body .gallery > .story-section.solution .solution-steps {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Measured results — a ledger under the before/after flow.
+   Numerals use the tabular Manrope voice; colour stays ink (blue is for actions only). */
+.result-metrics {
+  width: 100%;
+  margin-top: clamp(28px, 3vw, 40px);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  caption {
+    padding-bottom: 14px;
+    color: var(--muted);
+    font-size: var(--type-label);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 18px 16px 18px 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  thead th {
+    padding-block: 0 12px;
+    border-top: 0;
+    color: var(--faint);
+    font-size: 12px;
+    font-weight: 600;
+
+    &:last-child {
+      text-align: right;
+    }
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody th {
+    width: 32%;
+    color: var(--ink);
+    font-size: var(--type-body);
+    font-weight: 700;
+    line-height: 1.45;
+
+    small {
+      display: block;
+      margin-top: 2px;
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 500;
+    }
+  }
+
+  .metric-before,
+  .metric-after {
+    font-family: var(--font-num);
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .metric-before {
+    color: var(--faint);
+    font-weight: 600;
+  }
+
+  .metric-after {
+    color: var(--ink);
+  }
+
+  .metric-change,
+  .metric-span {
+    color: var(--ink);
+    font-size: var(--type-caption);
+    font-weight: 700;
+  }
+
+  .metric-change {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .result-metrics {
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      align-items: baseline;
+      gap: 6px 14px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    tbody tr:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    th,
+    td,
+    tbody tr:last-child > * {
+      padding: 0;
+      border: 0;
+    }
+
+    tbody th,
+    .metric-span {
+      grid-column: 1 / -1;
+      width: auto;
+    }
+
+    .metric-before::after {
+      margin-left: 14px;
+      color: var(--faint);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      content: "→";
+    }
+  }
+}
+
+/* No one-sided accent bars (DESIGN.md Don't): flow cards use a full hairline,
+   the final step is marked by tint alone. */
+body[data-project] {
+  .flow-steps li {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--panel);
+  }
+
+  .flow-steps li:last-child {
+    border-color: color-mix(in srgb, var(--blue) 22%, transparent);
+    background: var(--blue-tint);
+  }
+
+  .decision-notes {
+    border-left: 0;
+    border-radius: 16px;
+  }
+
+  /* Parallel roles, not a sequence: no arrows, no "final" emphasis. */
+  #roles .flow-steps li::after {
+    content: none;
+  }
+
+  #roles .flow-steps li:last-child {
+    border-color: var(--line);
+    background: var(--panel);
   }
 }

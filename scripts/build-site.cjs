@@ -5,17 +5,30 @@ const {addSecurityMeta}=require('./lib/security.cjs');
 const {root,variant,src,dist,build,assets}=require('./lib/paths.cjs');
 process.chdir(root);
 const content=require('../src/content/projects.json');
-const variantDir=variant?path.join(src,'variants',variant):'';
+// PORTFOLIO_VARIANT=private reads the link-only overlay in ./private (its own private repository, ignored here).
+const isPrivate=variant==='private';
+const privateDir=path.join(root,'private');
+const variantDir=isPrivate?privateDir:variant?path.join(src,'variants',variant):'';
+const privateOnly=content.privateOnly||[];delete content.privateOnly;
+if(isPrivate){
+ const overlay=JSON.parse(fs.readFileSync(path.join(privateDir,'content.json'),'utf8'));
+ for(const key of ['projects','caseStudies'])for(const [slug,value] of Object.entries(overlay[key]||{}))content[key][slug]={...content[key][slug],...value};
+}else{
+ // Company projects are shared by link only, so the public build never renders them.
+ for(const slug of privateOnly){delete content.projects[slug];delete content.caseStudies[slug];}
+ content.projectOrder=content.projectOrder.filter(slug=>!privateOnly.includes(slug));
+}
 const homeTemplate=variant?path.join(variantDir,'index.html'):path.join(src,'templates/index.html');
 if(variant){
  if(!fs.existsSync(homeTemplate))throw Error('Missing variant home: '+path.relative(root,homeTemplate));
  const order=JSON.parse(fs.readFileSync(path.join(variantDir,'order.json'),'utf8'));
- if(order.projectOrder.some(slug=>!content.projects[slug]))throw Error('Unknown project in variant order');
- content.projectOrder=order.projectOrder;
+ const known=order.projectOrder.filter(slug=>content.projects[slug]||privateOnly.includes(slug));
+ if(known.length!==order.projectOrder.length)throw Error('Unknown project in variant order');
+ content.projectOrder=known.filter(slug=>content.projects[slug]);
  for(const [slug,no] of Object.entries(order.no||{}))if(content.projects[slug])content.projects[slug].no=no;
 }
 const pageMeta=require('../src/content/page-meta.json');
-const manifest=require('../src/content/image-manifest.json');
+const manifest={...require('../src/content/image-manifest.json'),...(isPrivate?JSON.parse(fs.readFileSync(path.join(privateDir,'image-manifest.json'),'utf8')):{})};
 const images=new Map(Object.entries(manifest).flatMap(([source,image])=>[[source,image],...image.variants.map(v=>[v.src,image])]));
 const site=new URL(process.env.SITE_URL||'https://hanul-lee.github.io/portfolio/');
 if(!/^https?:$/.test(site.protocol)||site.search||site.hash||site.username||site.password)throw Error('SITE_URL must be an HTTP(S) base URL');
@@ -33,6 +46,10 @@ function metadata(html,file){
  const url=new URL(file==='index.html'?'':file,site).href,image=new URL('assets/og-image.png',site).href;
  const title=html.match(/<title>(.*?)<\/title>/s)[1];
  return addSecurityMeta(html.replace('</head>',`    <link rel="canonical" href="${escape(url)}">\n    <meta property="og:url" content="${escape(url)}">\n    <meta property="og:image" content="${escape(image)}">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="이한울 UX/UI 디자이너 포트폴리오">\n    <meta name="twitter:card" content="summary_large_image">\n    <meta name="twitter:title" content="${title.replace(/"/g,'&quot;')}">\n    <meta name="twitter:image" content="${escape(image)}">\n  </head>`).replace(/[ \t]+$/gm,''));
+}
+// Link-only pages: kept out of search, images can't be dragged or right-click saved, printing is blocked.
+function protect(html){
+ return html.replace(/\s*<meta name="robots"[^>]*>/g,'').replace('</head>','    <meta name="robots" content="noindex, nofollow, noarchive">\n    <link rel="stylesheet" href="protect.css">\n  </head>').replace('</body>','<script src="protect.js"></script>\n</body>');
 }
 function projectTemplate(slug){
  const p=content.projects[slug],meta=pageMeta[slug];
@@ -54,9 +71,10 @@ function copyAssets(){
  }
  for(const url of files){
   if(!/^assets\/[\w/.-]+$/.test(url)||url.split('/').some(part=>part==='..'||part==='.'||part.startsWith('.')))throw Error('Unsafe asset path');
-  const from=path.join(assets,url.slice(7)),to=path.join(dist,url);
+  const privateAsset=isPrivate&&url.startsWith('assets/cases/private/');
+  const from=privateAsset?path.join(privateDir,url):path.join(assets,url.slice(7)),to=path.join(dist,url);
   if(!fs.existsSync(from))throw Error('Missing source asset: '+url);
-  const actual=fs.realpathSync(from),assetRoot=fs.realpathSync(assets);if(!actual.startsWith(assetRoot+path.sep))throw Error('Asset resolves outside src/assets');
+  const actual=fs.realpathSync(from),assetRoot=fs.realpathSync(privateAsset?path.join(privateDir,'assets'):assets);if(!actual.startsWith(assetRoot+path.sep))throw Error('Asset resolves outside src/assets');
   fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(from,to);
  }
 }
@@ -88,11 +106,20 @@ function copyIntranetDemo(){
    if(file!=='index.html')await evaluate(`const {projects,caseStudies,projectOrder}=${JSON.stringify(content)};\n`+fs.readFileSync(path.join(__dirname,'render-project.js'),'utf8'));
    await evaluate(fs.readFileSync(path.join(src,'scripts/components.js'),'utf8'));
    const output=await evaluate(`document.querySelector('base').remove();'<!doctype html>\\n'+document.documentElement.outerHTML`);
-   fs.writeFileSync(path.join(dist,file),responsive(metadata(output.replace('</body>',scripts+'\n</body>'),file))+'\n');
+   let page=responsive(metadata(output.replace('</body>',scripts+'\n</body>'),file));
+   if(isPrivate)page=protect(page);
+   fs.writeFileSync(path.join(dist,file),page+'\n');
   }
  });
+ if(isPrivate){
+  fs.writeFileSync(path.join(dist,'robots.txt'),'User-agent: *\nDisallow: /\n');
+  for(const name of ['protect.js','protect.css'])fs.copyFileSync(path.join(privateDir,'web',name),path.join(dist,name));
+  // Netlify reads _headers: keep every page out of search results and out of other sites' frames.
+  fs.writeFileSync(path.join(dist,'_headers'),'/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n');
+ }else{
  fs.writeFileSync(path.join(dist,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml',site).href}\n`);
  fs.writeFileSync(path.join(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['index.html',...files].map(f=>`  <url><loc>${escape(new URL(f==='index.html'?'':f,site).href)}</loc></url>`).join('\n')}\n</urlset>\n`);
+ }
  const notFound=`<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>페이지를 찾을 수 없습니다 | 이한울</title><style>body{margin:0;background:#0c0f14;color:#fff;font-family:system-ui,sans-serif;display:grid;min-height:100vh;place-items:center}main{padding:32px;max-width:640px}a{color:#a9c5ff}h1{font-size:clamp(28px,5vw,48px)}</style></head><body><main><p>404</p><h1>페이지를 찾을 수 없습니다.</h1><p>주소가 바뀌었거나 존재하지 않는 페이지입니다.</p><a href="${escape(site.href)}">포트폴리오 홈으로 돌아가기 →</a></main></body></html>`;
  fs.writeFileSync(path.join(dist,'404.html'),metadata(notFound,'404.html'));
  fs.writeFileSync(path.join(dist,'.nojekyll'),'');

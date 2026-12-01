@@ -82,9 +82,10 @@ if(width <= 1024) {
 }
 if(file==='index.html' && [390,1280].includes(width)) {
   const hero=await evalJS(`({image:document.querySelector('.release-screen img').getAttribute('src'),scope:document.querySelector('.release-latest .release-role').textContent,status:document.querySelector('.release-latest .release-version').textContent,planets:document.querySelectorAll('img[src*="assets/planets/"]').length})`);
-  assert.ok(hero.image.includes('assets/cases/public-concepts/tbm-'));
-  assert.ok(hero.scope.includes('모바일 UI 디자인') && hero.scope.includes('퍼블리싱'));
-  assert.ok(hero.status.includes('모바일·PC 설계') && hero.status.includes('가상 데이터'));
+  // Public hero is the shipped app; company projects are link-only.
+  assert.ok(hero.image.includes('assets/cases/pet-screens'));
+  assert.ok(hero.scope.includes('모바일 UI 디자인'));
+  assert.ok(hero.status.includes('iOS 출시'));
   assert.equal(hero.planets,0);
   const rows=await evalJS(`[...document.querySelectorAll('.featured-projects > .work-case')].map(e=>e.getBoundingClientRect()).map(r=>({top:r.top,bottom:r.bottom}))`);
   for(let r=1;r<rows.length;r++)assert.ok(Math.abs(rows[r].top-rows[r-1].bottom-24)<1,'release spacing '+width);

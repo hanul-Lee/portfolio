@@ -1,6 +1,10 @@
 const fs=require('node:fs'),path=require('node:path');
 const paths=require('../../scripts/lib/paths.cjs');
 const projects=require('../../src/content/projects.json');
+// The public build leaves out link-only company projects; tests check what is actually published.
+for(const slug of projects.privateOnly||[]){delete projects.projects[slug];delete projects.caseStudies[slug];}
+projects.projectOrder=projects.projectOrder.filter(slug=>projects.projects[slug]);
+delete projects.privateOnly;
 const withChrome=require('../../scripts/lib/chrome.cjs');
 const {pathToFileURL}=require('node:url');
 const pages=['index.html',...Object.keys(projects.projects).sort().map(s=>'project-'+s+'.html')];

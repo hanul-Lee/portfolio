@@ -2,27 +2,31 @@
 /*
  * 제출용 포트폴리오 PDF 생성기
  * - 문구와 이미지는 src/content/projects.json(웹과 같은 데이터)에서 가져온다.
- * - 1920×1080 가로 페이지, Pretendard(로컬 설치 폰트) 전용.
+ * - 1920×1080 가로 페이지, Pretendard를 명시적으로 로드해 PDF에 임베딩.
  * - 결과: output/portfolio-pdf/portfolio.html → 이한울_포트폴리오.pdf
  *
  * 사용: npm run pdf
  */
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+const os = require('os');
+const { pathToFileURL } = require('url');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
 const OUT_DIR = path.join(ROOT, 'output', 'portfolio-pdf');
 const HTML_PATH = path.join(OUT_DIR, 'portfolio.html');
 const PDF_NAME = '이한울_포트폴리오.pdf';
-const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME_BIN || process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const SITE = 'https://hanul-lee.github.io/portfolio/';
 
 const data = JSON.parse(fs.readFileSync(path.join(SRC, 'content', 'projects.json'), 'utf8'));
 const P = data.projects;
 const C = data.caseStudies;
+const metadata = JSON.parse(fs.readFileSync(path.join(SRC, 'content', 'page-meta.json'), 'utf8'));
+fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // ---------- helpers ----------
 const esc = (s = '') => String(s)
@@ -65,26 +69,39 @@ const SHORT = {
   responsive: 'TESCOM 반응형 웹 리뉴얼',
   skyautonet: 'SkyAutoNet 웹 콘텐츠 설계',
 };
-const REWORKED = new Set(['tbm', 'dashboard', 'measure', 'intranet']);
+const REWORKED = new Set(['tbm', 'dashboard', 'measure', 'intranet', 'designsystem']);
 const FEATURED = ['tbm', 'pet', 'dashboard', 'settle', 'designsystem'];
 const MORE = ['platform', 'measure', 'intranet', 'responsive', 'skyautonet'];
 
 // ---------- page frame ----------
-let pages = [];
+const pages = [];
 /** kind: 'cover' | 'plain' | 'content'. content 페이지는 머리말·꼬리말을 가진다. */
-function page(body, { key, label = '', cls = '', style = '' } = {}) {
-  pages.push({ body, key, label, cls, style });
+function page(body, { key, label = '', cls = '', style = '', id = '' } = {}) {
+  pages.push({ body, key, label, cls, style, id: id || `page-${pages.length + 1}` });
 }
 
 function frame(pg, n, total) {
   if (pg.cls.includes('bare')) {
-    return `<section class="page ${pg.cls}" style="${pg.style}">${pg.body}</section>`;
+    return `<section id="${pg.id}" class="page ${pg.cls}" style="${pg.style}">${pg.body}</section>`;
   }
-  return `<section class="page ${pg.cls}" style="${pg.style}">
-  <header class="pg-head"><span>${esc(pg.label)}</span><span>이한울 포트폴리오</span></header>
+  return `<section id="${pg.id}" class="page ${pg.cls}" style="${pg.style}">
+  <header class="pg-head"><div><a class="wordmark" href="#cover">HANUL<span></span></a><span>${esc(pg.label)}</span></div><nav><a href="#about">소개</a><a href="#contents">목차 ↗</a></nav></header>
   <div class="pg-body">${pg.body}</div>
-  <footer class="pg-foot"><span>${pg.key && P[pg.key] ? `<a href="${SITE}project-${pg.key}.html">웹에서 자세히 보기 →</a>` : ''}</span><span class="num">${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span></footer>
+  <footer class="pg-foot"><div>${pg.key && P[pg.key] ? `<a href="${SITE}project-${pg.key}.html">프로젝트 상세 보기 ↗</a>${externalActions(pg.key)}` : '<span>이한울 · UX/UI Designer</span>'}</div><span class="num">${String(n).padStart(2, '0')}<i> / ${String(total).padStart(2, '0')}</i></span></footer>
 </section>`;
+}
+
+function externalActions(k) {
+  return (metadata[k]?.actions || []).filter(a => /^https:\/\//.test(a.href))
+    .map(a => `<a href="${esc(a.href)}">${esc(a.label)} ↗</a>`).join('');
+}
+
+function contacts() {
+  return `<div class="cv-bottom">
+    <a href="mailto:hanul.designer@gmail.com"><span>Email</span>hanul.designer@gmail.com <i>↗</i></a>
+    <a href="tel:+821092718997"><span>Phone</span>010 9271 8997 <i>↗</i></a>
+    <a href="${SITE}"><span>Portfolio website</span>hanul-lee.github.io/portfolio <i>↗</i></a>
+  </div>`;
 }
 
 // ---------- blocks ----------
@@ -124,13 +141,13 @@ function opener(k, visual) {
   <div class="op-text">
     <div class="op-no">PROJECT ${esc(p.no)} <span>${esc(p.type)}</span></div>
     <h1>${splitTitle(p.title)}</h1>
-    <p class="op-lead">${esc(p.lead)}</p>
+    <p class="op-lead">${esc(p.lead.split('공개')[0].trim())}</p>
     ${notice(k)}
     <div class="op-outcomes">${p.outcomes.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
     <dl class="op-meta">${meta.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
   </div>
   <div class="op-visual">${visual}</div>`, {
-    key: k, label: `${p.no} · ${SHORT[k]}`, cls: 'opener',
+    key: k, label: `${p.no} · ${SHORT[k]}`, cls: 'opener', id: `project-${k}`,
     style: `--pbg:${p.bg};--pink:${p.ink};--pacc:${p.accent};--ptext:${p.textAccent}`,
   });
 }
@@ -158,20 +175,26 @@ function contentPage(k, sub, body) {
 
 // ===== 1. 표지 =====
 page(`
-  <div class="cv-top"><span class="cv-brand">HANUL<i></i></span><span>UX/UI Designer Portfolio · 2026</span></div>
-  <div class="cv-main">
-    <h1>복잡한 규칙을,<br><em>매일 쓰는 쉬운 화면으로.</em></h1>
-    <p class="cv-who"><b>이한울</b> UX/UI 디자이너 · 실무 6년</p>
+  <div class="cv-top"><a class="wordmark" href="#contents">HANUL<span></span></a><span>UX/UI Designer Portfolio <b>2026</b></span></div>
+  <div class="cover-grid">
+    <div class="cv-main">
+      <h1>복잡한 규칙을,<br>매일 쓰는<br><em>쉬운 화면으로.</em></h1>
+      <p class="cv-who"><b>이한울</b> UX/UI 디자이너 · 실무 6년</p>
+      <a class="cover-index" href="#contents">프로젝트 살펴보기 <span>↗</span></a>
+    </div>
+    <div class="cover-work">
+      <div class="cover-phones">${img('assets/cases/public-concepts/tbm-home.svg', '현장 안전 기록 모바일 화면')}${img(C.pet.finalVisual[0], '댕냥실록 모바일 화면')}</div>
+      <div class="cover-desktop">${img(C.dashboard.heroVisual[0], '비용·인원 ERP 대시보드')}</div>
+      <div class="cover-caption">모바일 기록에서 업무 대시보드까지<span>선택한 프로젝트 01 / 02 / 03</span></div>
+    </div>
   </div>
-  <div class="cv-bottom">
-    <div><span>Email</span>hanul.designer@gmail.com</div>
-    <div><span>Phone</span>010 9271 8997</div>
-    <div><span>Web</span><a href="${SITE}">hanul-lee.github.io/portfolio</a></div>
-  </div>`, { cls: 'cover bare' });
+  ${contacts()}`, { cls: 'cover bare', id: 'cover', label: '표지' });
 
 // ===== 2. 소개 · 목차 (번호는 나중에 채움) =====
 const introIndex = pages.length;
-page('', { cls: 'intro', label: '소개' });
+page('', { cls: 'intro', label: '소개 · 경력', id: 'about' });
+const contentsIndex = pages.length;
+page('', { cls: 'contents', label: '프로젝트 목차', id: 'contents' });
 
 // ===== 주요 프로젝트 =====
 const startPage = {};
@@ -285,9 +308,11 @@ startPage.settle = pages.length + 1;
         ${factRows(st.reuse, 'mono')}
       </div>
     </div>`);
-  contentPage(k, '화면 흐름', `
-    ${headline(cs.solutionLabel, cs.uiTitle)}
-    <div class="flow-groups">${sf.map((g, gi) => `<div class="fg" style="--n:${g.frames.length}"><h4>${esc(g.title)}</h4><p class="fg-desc">${esc(cs.solutionSteps[gi][1])}</p><div class="fg-frames">${g.frames.map(([rel, cap]) => `<figure class="phone sm">${img(rel, cap)}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></div>`).join('')}</div>`);
+  for (let part = 0; part < 2; part++) {
+    contentPage(k, `화면 흐름 ${part + 1} / 2`, `
+      ${headline(cs.solutionLabel, part === 0 ? '금액을 정하고, 요청을 공유하기' : '미입금자 재요청에서 전원 완료까지')}
+      <div class="flow-groups">${sf.slice(part * 2, part * 2 + 2).map((g, i) => `<div class="fg" style="--n:${g.frames.length}"><h4>${esc(g.title)}</h4><p class="fg-desc">${esc(cs.solutionSteps[part * 2 + i][1])}</p><div class="fg-frames">${g.frames.map(([rel, cap]) => `<figure class="phone sm">${img(rel, cap)}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></div>`).join('')}</div>`);
+  }
   contentPage(k, '선택 이유와 검증 계획', `
     <div class="split s-6-6">
       <div>${headline(cs.rationale.label, cs.rationale.title)}${compareTable(cs.rationale.rows.map((r, i) => [r[0], r[1], i === 1]))}<p class="note">${esc(cs.rationale.note)}</p>${proposals(cs.proposals.items.slice(0, 3), '1차 초안에서 고친 부분')}</div>
@@ -313,10 +338,14 @@ startPage.designsystem = pages.length + 1;
     </div>`);
   const ex = cs.extensionFlow;
   const ai = cs.evidenceSlots.find((s) => s.id === 'ai-evidence');
+  const tokens = cs.evidenceSlots.find((s) => s.id === 'tokens');
   contentPage(k, '토큰과 AI로 확장', `
     ${headline(ex.label, ex.title, ex.intro)}
     ${steps(ex.steps)}
-    <div class="grid2 mt fit">${figure(ai.slots[1][2], ai.slots[1][0] + ' · ' + ai.slots[1][1], 'shadow')}${figure(ai.slots[2][2], ai.slots[2][0] + ' · ' + ai.slots[2][1], 'shadow')}</div>`);
+    <div class="grid2 extension-evidence">${figure(tokens.slots[2][2], tokens.slots[2][0] + ' · ' + tokens.slots[2][1])}${figure(ai.slots[0][2], ai.slots[0][0] + ' · ' + ai.slots[0][1])}</div>`);
+  contentPage(k, '확장 결과와 직접 고친 부분', `
+    ${headline('확장 결과와 검수', 'AI가 만든 화면도, 기준에 맞게 직접 고쳤습니다.')}
+    <div class="grid2 evidence">${figure(ai.slots[1][2], ai.slots[1][0] + ' · ' + ai.slots[1][1], 'shadow')}${figure(ai.slots[2][2], ai.slots[2][0] + ' · ' + ai.slots[2][1], 'shadow')}</div>`);
 }
 
 // ===== 그 밖의 작업 =====
@@ -341,7 +370,7 @@ for (const k of MORE) {
         ${factRows(p.outcomes)}
       </div>
       ${visual}
-    </div>`, { key: k, label: `그 밖의 작업 · ${SHORT[k]}`, style: pstyle(p) });
+    </div>`, { key: k, label: `그 밖의 작업 · ${SHORT[k]}`, style: pstyle(p), id: `project-${k}` });
 }
 
 // ===== 기타 작업: 채용 공고 =====
@@ -356,45 +385,51 @@ page(`
       <p class="note">세로로 긴 원본을 두 부분으로 나눠 보여드립니다.</p>
     </div>
     <div class="poster-slices">${[0, 1].map((i) => `<div class="slice"><img src="${asset('assets/other/recruit-poster.jpg')}" alt="채용 공고 ${i + 1}/2" style="--i:${i}"></div>`).join('')}</div>
-  </div>`, { label: '기타 작업 · 채용 공고' });
+  </div>`, { label: '기타 작업 · 채용 공고', id: 'other' });
 
 // ===== 마지막: 연락처 =====
 page(`
+  <div class="cv-top"><a class="wordmark" href="#cover">HANUL<span></span></a><a href="#contents">프로젝트 목차 ↗</a></div>
   <div class="end">
     <h2>함께 만들 서비스에 대해<br>이야기 나누고 싶습니다.</h2>
     <p>UX/UI 디자이너 · 모바일 앱·서비스 UI · 웹 퍼블리싱</p>
-    <div class="cv-bottom">
-      <div><span>Email</span>hanul.designer@gmail.com</div>
-      <div><span>Phone</span>010 9271 8997</div>
-      <div><span>Web</span><a href="${SITE}">hanul-lee.github.io/portfolio</a></div>
-    </div>
-  </div>`, { cls: 'cover bare closing' });
+    <a class="contact-cta" href="mailto:hanul.designer@gmail.com">메일 보내기 <span>↗</span></a>
+  </div>
+  ${contacts()}`, { cls: 'cover bare closing', id: 'contact', label: '연락처' });
 
 // ===== 소개 페이지 채우기 =====
 {
-  const idx = FEATURED.map((k) => [k, startPage[k]]);
   pages[introIndex].body = `
-  <div class="split s-6-6">
-    <div>
+  <div class="split s-6-6 about-grid">
+    <div class="intro-copy">
       ${label('소개')}
       <h2 class="intro-h">웹디자인에서<br>매일 쓰는 서비스 설계로.</h2>
       <p class="lede">2020년 9월부터 6년간 UX/UI 디자인과 퍼블리싱 실무를 해왔습니다. 웹디자인과 퍼블리싱으로 시작해, 사용자가 매일 반복하는 기록·조회 흐름을 설계하는 일로 범위를 넓혔습니다.</p>
       <p class="body">개발자와 iOS 앱을 공동 기획해 출시했고, 업무 서비스에서는 사용 중 드러난 요구를 받아 디자인부터 AI 활용 퍼블리싱까지 직접 화면을 확장했습니다. 기준 문서와 토큰을 만들어 혼자서도 화면을 일관되게 확장하는 방식으로 일합니다.</p>
+      <div class="expertise">${[
+        ['흐름을 정리합니다', '매일 반복하는 기록·조회에서 사용자가 다음에 해야 할 일을 먼저 보이게 합니다.'],
+        ['화면으로 구체화합니다', '모바일 앱부터 업무 대시보드까지 정보 위계와 입력 상태를 설계합니다.'],
+        ['구현까지 연결합니다', 'HTML·CSS·SCSS 퍼블리싱, 디자인 토큰과 기준 문서로 화면을 확장합니다.'],
+      ].map(([a,b]) => `<div><h4>${a}</h4><p>${b}</p></div>`).join('')}</div>
+    </div>
+    <div class="intro-career">
+      ${label('경력')}
       <div class="career">
         <div><span class="when">2022.12 — 2026.12 퇴사 예정</span><h4>삼안 기술개발센터 디자인팀 · 연구원/팀원</h4><p>B2B 플랫폼·ERP·모바일 업무 서비스 · 공통 UI 기준 · HTML·CSS·SCSS 퍼블리싱</p></div>
         <div><span class="when">2020.09 — 2022.12</span><h4>핸섬피쉬 디자인2팀 · 대리</h4><p>기업 웹사이트 약 20개 · 반응형 UI 디자인 · 퍼블리싱</p></div>
       </div>
       <div class="skills">${['정보 구조 / 사용자 흐름', 'UI Design', 'Figma', '프로토타이핑(Figma·Protopie)', '사용성 테스트', 'HTML·CSS·SCSS', '디자인 토큰', 'AI 활용 퍼블리싱'].map((s) => `<span>${s}</span>`).join('')}</div>
-    </div>
-    <div class="toc">
-      ${label('주요 프로젝트')}
-      <ol>${idx.map(([k, n]) => `<li><span class="toc-no">${esc(P[k].no)}</span><div><h4>${esc(SHORT[k])}</h4><p>${esc(P[k].summary)}</p></div><span class="toc-pg">${String(n).padStart(2, '0')}</span></li>`).join('')}</ol>
-      <div class="toc-more">
-        <div><span>그 밖의 작업</span>${MORE.map((k) => esc(SHORT[k])).join(' · ')}</div><span class="toc-pg">${String(startPage.more).padStart(2, '0')}</span>
-      </div>
-      <div class="toc-more"><div><span>기타 작업</span>신입사원 공개채용 공고</div><span class="toc-pg">${String(startPage.other).padStart(2, '0')}</span></div>
+      <a class="text-link" href="#contents">프로젝트에서 작업 방식 보기 ↗</a>
     </div>
   </div>`;
+
+  const thumbs = { tbm: 'assets/cases/public-concepts/tbm-home.svg', pet: C.pet.finalVisual[0], dashboard: C.dashboard.heroVisual[0], settle: C.settle.screenFlow.groups[0].frames[0][0], designsystem: C.designsystem.heroVisual[0] };
+  pages[contentsIndex].body = `
+    <div class="contents-heading"><h2>선택한 프로젝트</h2><p>프로젝트를 누르면 해당 페이지로 이동합니다.</p></div>
+    <div class="contents-grid"><ol class="toc-list">${FEATURED.map(k => `<li><a href="#project-${k}"><span class="toc-no">${esc(P[k].no)}</span><div class="toc-thumb">${img(thumbs[k], SHORT[k])}</div><div><h3>${esc(SHORT[k])}</h3><p>${esc(P[k].summary)}</p></div><span class="toc-pg">${String(startPage[k]).padStart(2, '0')} <i>↗</i></span></a></li>`).join('')}</ol>
+    <aside class="toc-archive">${label('그 밖의 작업')}${MORE.map((k,i) => `<a href="#project-${k}"><h4>${esc(SHORT[k])}</h4><span>${String(startPage.more + i).padStart(2,'0')} ↗</span></a>`).join('')}
+    <a class="toc-other" href="#other"><h4>신입사원 공개채용 공고</h4><span>${String(startPage.other).padStart(2,'0')} ↗</span></a>
+    <p>각 사례의 하단 링크에서 웹 상세를 볼 수 있습니다.</p></aside></div>`;
 }
 
 // ---------- CSS ----------
@@ -416,26 +451,53 @@ ${pages.map((pg, i) => frame(pg, i + 1, total)).join('\n')}
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(HTML_PATH, html);
+fs.writeFileSync(path.join(OUT_DIR, 'navigation.json'), JSON.stringify(pages.map((pg,i) => ({page: i+1,id: pg.id,label:pg.label})), null, 2));
 console.log(`HTML: ${path.relative(ROOT, HTML_PATH)} (${total}쪽)`);
+
+// CSS local() 폰트에 의존하지 않고, 파일을 직접 로드해 굵기별 실제 Pretendard를 사용한다.
+const fontDir = process.env.PRETENDARD_DIR || path.join(os.homedir(), 'Library', 'Fonts');
+fs.mkdirSync(path.join(OUT_DIR, 'fonts'), { recursive: true });
+for (const weight of ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold']) {
+  const file = `Pretendard-${weight}.otf`;
+  const source = path.join(fontDir, file);
+  if (!fs.existsSync(source)) throw new Error(`Pretendard 없음: ${source}. PRETENDARD_DIR로 설치 경로를 지정하세요.`);
+  fs.copyFileSync(source, path.join(OUT_DIR, 'fonts', file));
+}
 
 if (process.argv.includes('--html-only')) process.exit(0);
 
-// ---------- PDF 렌더 (JavaScript 차단 프로필) ----------
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-pdf-'));
-try {
-  fs.mkdirSync(path.join(work, 'profile', 'Default'), { recursive: true });
-  fs.writeFileSync(path.join(work, 'profile', 'Default', 'Preferences'),
-    JSON.stringify({ profile: { default_content_setting_values: { javascript: 2 } } }));
-  const pdfTmp = path.join(work, 'out.pdf');
-  execFileSync(CHROME, [
-    '--headless=new', '--disable-gpu', `--user-data-dir=${path.join(work, 'profile')}`,
-    '--no-pdf-header-footer', '--allow-file-access-from-files',
-    `--print-to-pdf=${pdfTmp}`, `file://${HTML_PATH}`,
-  ], { stdio: ['ignore', 'ignore', 'pipe'] });
-  const dest = path.join(OUT_DIR, PDF_NAME);
-  fs.copyFileSync(pdfTmp, dest);
-  const mb = (fs.statSync(dest).size / 1024 / 1024).toFixed(1);
-  console.log(`PDF: ${path.relative(ROOT, dest)} (${mb}MB)`);
-} finally {
-  fs.rmSync(work, { recursive: true, force: true });
+async function render() {
+  const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  try {
+    const tab = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+    // 생성 HTML은 자체 스크립트가 없으며 외부 자원도 요청하지 않는다.
+    await tab.route(/^https?:/, route => route.abort());
+    await tab.goto(pathToFileURL(HTML_PATH).href);
+    await tab.emulateMedia({ media: 'print' });
+    await tab.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.images].map(i => i.decode()));
+      const fonts = [...document.fonts];
+      if (fonts.length !== 5 || fonts.some(f => f.status !== 'loaded')) throw Error('Pretendard 글꼴 로드 실패');
+    });
+    const problems = await tab.evaluate(() => [...document.querySelectorAll('.pg-body')].flatMap(body => {
+      const box = body.getBoundingClientRect();
+      const bottom = box.bottom - parseFloat(getComputedStyle(body).paddingBottom);
+      return [...body.querySelectorAll('h1,h2,h3,h4,p,dd,dt,figcaption,img,a')].filter(el => {
+        const b = el.getBoundingClientRect();
+        // 의도적으로 잘라 보여주는 포스터만 제외한다.
+        return !el.closest('.slice') && (b.bottom > bottom + 2 || b.right > box.right + 2 || b.left < box.left - 2);
+      }).map(el => ({page: body.closest('.page').id, text: (el.textContent || el.getAttribute('alt') || '').slice(0,80)}));
+    }));
+    fs.writeFileSync(path.join(OUT_DIR, 'layout-report.json'), JSON.stringify(problems, null, 2));
+    if (problems.length) throw Error(`PDF 레이아웃 넘침 ${problems.length}건: layout-report.json 확인`);
+    const dest = path.join(OUT_DIR, PDF_NAME);
+    const raw = path.join(OUT_DIR, 'portfolio.raw.pdf');
+    await tab.pdf({ path: raw, preferCSSPageSize: true, printBackground: true, tagged: true });
+    execFileSync('swift', ['-module-cache-path', path.join(os.tmpdir(), 'portfolio-swift-cache'),
+      path.join(__dirname, 'finalize-portfolio-pdf.swift'), raw, path.join(OUT_DIR, 'navigation.json'), dest], { stdio: 'inherit' });
+    fs.rmSync(raw);
+    console.log(`PDF: ${path.relative(ROOT, dest)} (${(fs.statSync(dest).size / 1024 / 1024).toFixed(1)}MB)`);
+  } finally { await browser.close(); }
 }
+render().catch(error => { console.error(error); process.exitCode = 1; });

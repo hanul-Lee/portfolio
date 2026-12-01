@@ -1107,5 +1107,200 @@
         "height": 5233
       }
     ]
+  },
+  "assets/cases/original-public/kanban-create.webp": {
+    "src": "assets/cases/original-public/kanban-create-414w.webp",
+    "width": 414,
+    "height": 774,
+    "variants": [
+      {
+        "src": "assets/cases/original-public/kanban-create-260w.webp",
+        "width": 260,
+        "height": 486
+      },
+      {
+        "src": "assets/cases/original-public/kanban-create-414w.webp",
+        "width": 414,
+        "height": 774
+      }
+    ]
+  },
+  "assets/cases/public/tescom-cover.png": {
+    "src": "assets/cases/public/tescom-cover-990w.webp",
+    "width": 990,
+    "height": 670,
+    "variants": [
+      {
+        "src": "assets/cases/public/tescom-cover-480w.webp",
+        "width": 480,
+        "height": 325
+      },
+      {
+        "src": "assets/cases/public/tescom-cover-960w.webp",
+        "width": 960,
+        "height": 650
+      },
+      {
+        "src": "assets/cases/public/tescom-cover-990w.webp",
+        "width": 990,
+        "height": 670
+      }
+    ]
+  },
+  "assets/cases/public/skyautonet-cover.png": {
+    "src": "assets/cases/public/skyautonet-cover-930w.webp",
+    "width": 930,
+    "height": 810,
+    "variants": [
+      {
+        "src": "assets/cases/public/skyautonet-cover-480w.webp",
+        "width": 480,
+        "height": 418
+      },
+      {
+        "src": "assets/cases/public/skyautonet-cover-930w.webp",
+        "width": 930,
+        "height": 810
+      }
+    ]
+  },
+  "assets/cases/public/skyautonet-brand.png": {
+    "src": "assets/cases/public/skyautonet-brand-1720w.webp",
+    "width": 1720,
+    "height": 680,
+    "variants": [
+      {
+        "src": "assets/cases/public/skyautonet-brand-480w.webp",
+        "width": 480,
+        "height": 190
+      },
+      {
+        "src": "assets/cases/public/skyautonet-brand-960w.webp",
+        "width": 960,
+        "height": 380
+      },
+      {
+        "src": "assets/cases/public/skyautonet-brand-1720w.webp",
+        "width": 1720,
+        "height": 680
+      }
+    ]
+  },
+  "assets/cases/public/platform-device.png": {
+    "src": "assets/cases/public/platform-device-1046w.webp",
+    "width": 1046,
+    "height": 644,
+    "variants": [
+      {
+        "src": "assets/cases/public/platform-device-480w.webp",
+        "width": 480,
+        "height": 296
+      },
+      {
+        "src": "assets/cases/public/platform-device-960w.webp",
+        "width": 960,
+        "height": 591
+      },
+      {
+        "src": "assets/cases/public/platform-device-1046w.webp",
+        "width": 1046,
+        "height": 644
+      }
+    ]
+  },
+  "assets/cases/public/platform-role-site.png": {
+    "src": "assets/cases/public/platform-role-site-549w.webp",
+    "width": 549,
+    "height": 377,
+    "variants": [
+      {
+        "src": "assets/cases/public/platform-role-site-480w.webp",
+        "width": 480,
+        "height": 330
+      },
+      {
+        "src": "assets/cases/public/platform-role-site-549w.webp",
+        "width": 549,
+        "height": 377
+      }
+    ]
+  },
+  "assets/cases/public/platform-role-office.png": {
+    "src": "assets/cases/public/platform-role-office-550w.webp",
+    "width": 550,
+    "height": 377,
+    "variants": [
+      {
+        "src": "assets/cases/public/platform-role-office-480w.webp",
+        "width": 480,
+        "height": 329
+      },
+      {
+        "src": "assets/cases/public/platform-role-office-550w.webp",
+        "width": 550,
+        "height": 377
+      }
+    ]
+  },
+  "assets/cases/public/platform-role-guest.png": {
+    "src": "assets/cases/public/platform-role-guest-550w.webp",
+    "width": 550,
+    "height": 377,
+    "variants": [
+      {
+        "src": "assets/cases/public/platform-role-guest-480w.webp",
+        "width": 480,
+        "height": 329
+      },
+      {
+        "src": "assets/cases/public/platform-role-guest-550w.webp",
+        "width": 550,
+        "height": 377
+      }
+    ]
+  },
+  "assets/cases/public/tescom-devices.png": {
+    "src": "assets/cases/public/tescom-devices-1700w.webp",
+    "width": 1700,
+    "height": 780,
+    "variants": [
+      {
+        "src": "assets/cases/public/tescom-devices-480w.webp",
+        "width": 480,
+        "height": 220
+      },
+      {
+        "src": "assets/cases/public/tescom-devices-960w.webp",
+        "width": 960,
+        "height": 440
+      },
+      {
+        "src": "assets/cases/public/tescom-devices-1700w.webp",
+        "width": 1700,
+        "height": 780
+      }
+    ]
+  },
+  "assets/cases/public/skyautonet-devices.png": {
+    "src": "assets/cases/public/skyautonet-devices-1688w.webp",
+    "width": 1688,
+    "height": 758,
+    "variants": [
+      {
+        "src": "assets/cases/public/skyautonet-devices-480w.webp",
+        "width": 480,
+        "height": 216
+      },
+      {
+        "src": "assets/cases/public/skyautonet-devices-960w.webp",
+        "width": 960,
+        "height": 431
+      },
+      {
+        "src": "assets/cases/public/skyautonet-devices-1688w.webp",
+        "width": 1688,
+        "height": 758
+      }
+    ]
   }
 }

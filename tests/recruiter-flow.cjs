@@ -1,9 +1,10 @@
 /* Uses the same server and Playwright setup as browser-audit.cjs. */
 const assert = require('node:assert/strict');
 const {withSite,withBrowsers}=require('./helpers/browser.cjs');
-const {projectOrder}=require('../src/content/projects.json');
+const {projectOrder}=require('./helpers/site.cjs').projects;
+// Public home: hero + 4 featured releases, then the archive list (kanban, one-day intranet practice).
 const featuredCount=5;
-const moreProjectCount=projectOrder.length-featuredCount;
+const moreProjectCount=2;
 let base;
 (async () => {
   await withSite(async url=>{base=url;await withBrowsers(async(engine,browser)=>{
@@ -14,9 +15,9 @@ let base;
     assert.equal(await page.locator('.more-project:visible').count(), moreProjectCount);
     await page.locator('.more-project').first().focus();
     await page.keyboard.press('Enter');
-    await page.waitForURL('**/project-platform.html');
-    assert.ok(page.url().endsWith('project-platform.html'));
-    for (const slug of ['pet', 'tbm', 'designsystem', 'platform', 'dashboard', 'intranet']) {
+    await page.waitForURL('**/project-kanvan.html');
+    assert.ok(page.url().endsWith('project-kanvan.html'));
+    for (const slug of ['pet', 'settle', 'platform', 'responsive', 'skyautonet'].filter((slug) => projectOrder.includes(slug))) {
       await page.goto(`${base}/project-${slug}.html`);
       assert.equal(await page.locator('.case-brief dd').count(), 3);
       await page.locator('.brief-heading a').click();

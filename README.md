@@ -72,13 +72,19 @@ SCSS는 세 파일 모두 빌드하며 공통 CSS와 페이지별 CSS를 HTML에
 
 ## 이미지·글꼴·PDF
 
+회사 프로젝트의 검토용 화면은 `scripts/build-data-samples.py`가 `src/assets/cases/data-samples/`에 만듭니다. `local/프젝`의 화면 구성·색상을 참고하며, 원본 픽셀·회사 로고·실제 인명·업무 기록·서명·도면은 포함하지 않습니다. 카드의 회사 화면 썸네일을 제외한 개인 칸반과 공개 가능 프로젝트는 별도로 구분합니다. 데이터 치환은 공개 허가나 서약 적합성의 확인을 뜻하지 않습니다. 2026-11-30 기준 회사 확인은 미완료이며, 허용 범위는 `.local/portfolio-disclosure-20261130.json`에 로컬 검토 기록으로 보관합니다.
+
 이미지는 `src/content/image-manifest.json`을 바탕으로 `srcset`, 표시 크기에 맞는 `sizes`, `width`·`height`를 생성합니다. 페이지에서 참조한 이미지와 그 변형만 `dist/assets`로 복사합니다. 최적화 전 원본과 미사용 이미지·백업 PDF는 `.local/image-sources/`에 로컬 보관합니다. 재인코딩은 원본이 있을 때 `npm run optimize:images`로 실행하고 다시 빌드합니다.
 
 원본 글꼴은 `src/fonts/original/`에 보관합니다. 빌드는 실제 HTML·대체 텍스트·버튼 문구·CSS 문자를 수집해 가변 굵기와 레이아웃 기능·힌팅을 유지한 서브셋을 `dist/assets/fonts`에 생성합니다. 글꼴 파일과 CSS 버전은 콘텐츠 해시를 사용합니다. 원본이 지원하지 않던 문자는 시스템 글꼴을 사용합니다. 폰트만 갱신하려면 `npm run fonts`를 실행합니다.
 
 이미지 확대는 화면 맞춤·원본 크기·확대/축소를 지원합니다. 키보드 `+`·`-`는 배율, `0`은 화면 맞춤, `1`은 원본 크기, Escape는 닫기입니다. 큰 이미지는 마우스 드래그 또는 터치 스크롤로 이동합니다. 닫으면 확대 버튼으로 포커스가 돌아옵니다.
 
-현재 지원용 PDF는 `src/assets/portfolio.pdf`입니다. 2026-11-17 제출본은 16쪽이며 링크 51개와 책갈피를 포함합니다. 과거 26쪽용 `scripts/legacy/pdf/`는 현재 PDF를 재생성하는 도구가 아닙니다. PDF를 교체할 때 메인 템플릿과 `components.js`의 PDF 버전을 같이 갱신합니다.
+현재 지원용 PDF는 `src/assets/portfolio.pdf`입니다. 2026-11-29 개편본은 34쪽이며 Pretendard 400–800을 임베딩하고, 목차·소개 이동과 웹 상세·App Store·이메일·전화 링크를 제공합니다. PDF를 교체할 때 메인 템플릿과 `components.js`의 PDF 버전을 같이 갱신합니다.
+
+`npm run pdf`는 `scripts/build-portfolio-pdf.cjs`와 `scripts/portfolio-pdf.css`로 편집 가능한 HTML과 PDF를 `output/portfolio-pdf/`에 만듭니다. 웹과 같은 `projects.json`·`page-meta.json`을 읽으며, 인쇄 전 이미지·글꼴 로드와 페이지 넘침을 검사합니다. Google Chrome, macOS `sips`·Swift/PDFKit, 로컬 Pretendard OTF(Regular·Medium·SemiBold·Bold·ExtraBold)가 필요합니다. 기본 글꼴 경로는 `~/Library/Fonts`이며 `PRETENDARD_DIR`로 변경할 수 있습니다. `finalize-portfolio-pdf.swift`는 프로젝트별 책갈피와 문서 정보를 정리하고 링크 목적지가 유지되는지 검증합니다. `layout-report.json`과 `links-report.json`에서 결과를 확인할 수 있습니다.
+
+교체할 때 생성된 `이한울_포트폴리오.pdf`를 `src/assets/portfolio.pdf`로 복사하고 `npm run build`를 실행하면 라이브서버의 `dist/assets/portfolio.pdf`에도 반영됩니다. 과거 26쪽용 `scripts/legacy/pdf/`는 현재 PDF를 재생성하는 도구가 아닙니다.
 
 ## 검사
 

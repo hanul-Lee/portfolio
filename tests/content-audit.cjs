@@ -24,7 +24,11 @@ for(const file of pages){
  }
  const pdfLinks=[...(html+readSource('scripts/components.js')).matchAll(/assets\/portfolio\.pdf(?:\?[^"'\s<>]*)?/g)].map(m=>m[0]);
  assert.ok(pdfLinks.length);assert.equal(new Set(pdfLinks).size,1,file+' inconsistent PDF versions');
- assert.ok(html.includes('srcset=')&&html.includes('rel="canonical"')&&html.includes('property="og:image"'));
+ const pageImages=[...html.matchAll(/<img\b[^>]*>/g)];
+ // Vector-only studies scale without raster variants; raster studies still need responsive sources.
+ const vectorOnly=pageImages.length>0&&pageImages.every(([tag])=>/src="[^"]+\.svg(?:[?#][^"]*)?"/.test(tag));
+ assert.ok(html.includes('srcset=')||vectorOnly,file+' missing responsive raster sources');
+ assert.ok(html.includes('rel="canonical"')&&html.includes('property="og:image"'));
  assert.ok(html.indexOf('shared.css?')<html.indexOf(file==='index.html'?'portfolio.css?':'case.css?'));
  if(file!=='index.html')assert.ok(!html.includes('portfolio.css?'));
 }
@@ -44,8 +48,8 @@ console.log('PASS: one project template, 12 static pages, public assets, next pr
 // Analytics stay testable without contacting GA.
 const listeners={},events=[];
 const window={location:{protocol:'https:',hostname:'hanul-lee.github.io',href:'https://hanul-lee.github.io/portfolio/'},navigator:{doNotTrack:'0'}};
-const document={referrer:'',body:{dataset:{project:'tbm'}},createElement:()=>({}),head:{appendChild(){}},addEventListener:(name,fn)=>listeners[name]=fn};
+const document={referrer:'',body:{dataset:{project:'pet'}},createElement:()=>({}),head:{appendChild(){}},addEventListener:(name,fn)=>listeners[name]=fn};
 vm.runInNewContext(readSource('scripts/analytics.js'),{window,document,URL,URLSearchParams,Date});window.gtag=(...a)=>events.push(a);
-for(const [href,next]of [['project-platform.html',false],['project-designsystem.html',true],['mailto:example@example.com',false]]){const link={getAttribute:()=>href,closest:s=>s==='.next'?next:s.includes('.work-case')};listeners.click({target:{closest:()=>link}});}
+for(const [href,next]of [['project-platform.html',false],['project-settle.html',true],['mailto:example@example.com',false]]){const link={getAttribute:()=>href,closest:s=>s==='.next'?next:s.includes('.work-case')};listeners.click({target:{closest:()=>link}});}
 assert.deepEqual(events.map(e=>e[1]),['project_click','next_project_click','contact_click']);assert.ok(!JSON.stringify(events).includes('example@'));
 console.log('PASS: analytics event names and privacy');

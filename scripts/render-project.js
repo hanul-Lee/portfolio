@@ -80,7 +80,7 @@ const renderVisuals = (items, label = "설계 자료", title = "실제 화면과
         (item, index) => `
       <figure class="${index === 0 ? "featured" : ""} ${item[3] || ""}">
         <div class="visual-frame ${item[3] || ""}"><img src="${item[0]}" alt="${item[1]}" loading="lazy" decoding="async"></div>
-        <figcaption><b>${item[1]}</b><span>${item[2]}</span><small>${item[0].includes("/public-concepts/") ? "공개용 재가공 · 가상 데이터" : item[0].includes("/20261024/") ? "포트폴리오 설명용 재구성" : "해당 프로젝트 설계 자료"}</small></figcaption>
+        <figcaption><b>${item[1]}</b><span>${item[2]}</span><small>${item[0].includes("/cases/private/") ? "실제 화면 · 로고·이름 교체" : item[0].includes("/public-concepts/") ? "공개용 재가공 · 가상 데이터" : item[0].includes("/20261024/") ? "포트폴리오 설명용 재구성" : "해당 프로젝트 설계 자료"}</small></figcaption>
       </figure>`,
       )
       .join("")}</div>
@@ -196,7 +196,7 @@ const decisionNotes = {
   "designsystem": [
     ["본인 담당", "가이드 기획과 Figma 디자인: 컬러 역할, 입력·검색 상태, 배치 예시를 정의했습니다."],
     ["선임 담당", "가이드를 바탕으로 재사용 컴포넌트를 구현해 Git에 공유했습니다."],
-    ["공개 자료의 성격", "아래 화면은 설명용 재구성입니다. 당시 Figma 라이브러리나 실제 서비스 코드를 대신하지 않습니다."]
+    ["화면 자료", "실무 가이드의 색상·문서형 구성·입력 상태를 참고하고, 브랜드와 자료 내용은 예시로 대체했습니다. 실제 서비스 코드는 포함하지 않았습니다."]
   ],
   "dashboard": [
     ["전사", "전체 예산이 계획대로 쓰이고 있는지 판단합니다."],
@@ -206,7 +206,7 @@ const decisionNotes = {
   "intranet": [
     ["팀 참여", "디자이너 팀에서 기획·UI·퍼블리싱에 참여했습니다."],
     ["실제 범위", "회의실 현황 → 예약 입력 / 문서 상태 → 근태 신청 입력"],
-    ["공개용 재가공", "홈 우선순위와 예약 충돌 상태는 공개용 재가공 과정에서 다시 설계했습니다."]
+    ["후속 제안", "예약 시간이 겹칠 때의 충돌 안내는 회고하며 덧붙인 보완 제안입니다."]
   ]
 };
 
@@ -235,7 +235,7 @@ const renderDocumentStory = (study) => {
   <article class="story-section tbm-document-story" id="solution">
     <header><p>${n()} 운영 중 추가한 PC 화면</p><h3>${story.screenTitle}</h3></header>
     <figure class="tbm-primary-screen"><div class="visual-frame landscape"><img src="${study.impact.visual[0]}" alt="${study.impact.visual[1]}" decoding="async"></div><figcaption>${story.screenText}</figcaption></figure>
-    <p class="tbm-source-note">파일 목록과 PDF 열람 화면 · 가상 데이터로 재구성</p>
+    <p class="tbm-source-note">${story.screenSource || "파일 목록과 PDF 열람 화면 · 가상 데이터로 재구성"}</p>
   </article>
   ${study.stateCompare ? renderStateCompare(study.stateCompare, n()) : ""}
   ${study.rationale ? renderRationale(study.rationale, n()) : ""}
@@ -245,7 +245,7 @@ const renderDocumentStory = (study) => {
     ${story.evidence ? `<dl class="evidence-basis">${story.evidence.map(([title, text]) => `<div><dt>${title}</dt><dd>${text}</dd></div>`).join("")}</dl>` : ""}
     <p class="tbm-delivery-callout">${story.deliveryText}</p>
     <section class="tbm-ai-workflow" aria-labelledby="tbm-ai-title"><h4 id="tbm-ai-title">${story.aiTitle}</h4><dl>${story.aiWorkflow.map(([title, text]) => `<div><dt>${title}</dt><dd>${text}</dd></div>`).join("")}</dl></section>
-    <p class="tbm-source-note">${story.note}</p>
+    ${story.note ? `<p class="tbm-source-note">${story.note}</p>` : ""}
   </article>
   ${study.proposals ? renderProposals(study.proposals, n()) : ""}`;
 };
@@ -290,6 +290,14 @@ const renderStudy = (study) => {
   ${study.reflection ? renderReflection(study.reflection, nextSection()) : ""}`;
 };
 
+// Measured results read as a ledger: what was measured, before → after, and the change.
+const renderMetrics = (m) => `
+    <table class="result-metrics">
+      <caption>${m.caption}</caption>
+      <thead><tr><th scope="col">지표</th><th scope="col">${m.columns?.[0] || "이전"}</th><th scope="col">${m.columns?.[1] || "이후"}</th><th scope="col">변화</th></tr></thead>
+      <tbody>${m.rows.map(([label, before, after, change, basis]) => `<tr><th scope="row">${label}${basis ? `<small>${basis}</small>` : ""}</th>${before || after ? `<td class="metric-before">${before || "—"}</td><td class="metric-after">${after}</td>` : `<td class="metric-span" colspan="3">${change}</td>`}${before || after ? `<td class="metric-change">${change}</td>` : ""}</tr>`).join("")}</tbody>
+    </table>`;
+
 const renderImpact = (impact, number) => `
   <article class="story-section impact impact-${impact.type}" id="impact">
     <header><p>${number} ${impact.label}</p><h3>${impact.title}</h3></header>
@@ -298,6 +306,7 @@ const renderImpact = (impact, number) => `
       <span aria-hidden="true"><i></i><b>→</b></span>
       <div class="after"><small>AFTER</small><strong>${impact.after}</strong></div>
     </div>
+    ${impact.metrics ? renderMetrics(impact.metrics) : ""}
     ${impact.visual ? `<figure class="delivery-visual"><div class="visual-frame"><img src="${impact.visual[0]}" alt="${impact.visual[1]}" loading="lazy" decoding="async"></div><figcaption>${impact.visual[2]}</figcaption></figure>` : ""}
     ${impact.feedback ? `<aside class="feedback-record"><p class="feedback-label">${impact.feedback.label}</p><blockquote>${impact.feedback.text}</blockquote><p>${impact.feedback.context}</p></aside>` : ""}
     ${impact.facts ? `<dl class="delivery-facts">${impact.facts.map(([title, text]) => `<div><dt>${title}</dt><dd>${text}</dd></div>`).join("")}</dl>` : ""}
@@ -350,7 +359,7 @@ if (p) {
   document.querySelector(".case-hero").insertAdjacentHTML("afterend", `
     <section class="case-brief" id="brief" aria-labelledby="brief-title">
       <div class="brief-heading">
-        <div class="brief-title-group"><p>CASE AT A GLANCE</p><h2 id="brief-title">이 사례의 핵심</h2></div>
+        <div class="brief-title-group"><h2 id="brief-title">이 사례의 핵심</h2></div>
         <a href="#solution">설계 화면 보기 <span aria-hidden="true">↓</span></a>
       </div>
       <dl class="brief-facts">
@@ -358,7 +367,7 @@ if (p) {
       </dl>
       <div class="brief-scope"><strong>${p.deliverySummary && study.briefFacts ? "직접 담당" : "결과의 범위"}</strong><p>${p.deliverySummary && study.briefFacts ? p.contribution : p.deliverySummary || p.outcomeBasis}</p></div>
     </section>`);
-  if (["tbm", "intranet", "measure", "dashboard", "kanvan", "intranet-day", "settle"].includes(slug)) {
+  if (["tbm", "intranet", "measure", "dashboard", "designsystem", "kanvan", "intranet-day", "settle"].includes(slug)) {
     document.querySelector(".case-brief").insertAdjacentHTML("beforeend", `<aside class="public-concept-note" aria-label="공개 자료 안내"><strong>${study.publicNotice?.title || "공개용 재가공 · 가상 데이터"}</strong><p>${study.publicNotice?.text || "프로젝트 경험을 설명하기 위해 UI를 새로 디자인했습니다. 브랜드·인물·조직·현장·일정·문서·수치·그래프는 모두 가상이며, 실제 운영 화면과 내부 자료를 사용하지 않았습니다. 프로젝트 이력과 담당 역할은 실제 경험을 기준으로 기술했습니다."}</p></aside>`);
   }
   // 배경·결과 요약은 한 영역으로 묶어 외부 간격을 중복하지 않는다.

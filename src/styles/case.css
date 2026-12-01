@@ -1810,7 +1810,7 @@ body[data-project=tbm] .strategy-list {
   border-radius: var(--radius-control);
 }
 .case-main .mock-window.final-mockup.landscape img {
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-small);
 }
 .case-main {
   /* A pill radius here clipped the screenshot corners and the zoom button. */
@@ -3153,7 +3153,7 @@ body[data-project=kanvan] .ui-stage .mock-window.final-mockup.landscape img {
 
 /* Case cover surfaces follow the existing project identities. */
 body[data-project=tbm] .case-main .case-hero .case-cover {
-  background: #edf2e9;
+  background: #edf0ff;
 }
 
 body[data-project=kanvan] .case-main .case-hero .case-cover {
